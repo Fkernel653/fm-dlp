@@ -338,4 +338,4 @@ Examples of formatting search results from different sources. Click each example
 
 **Author:** [Fkernel653](https://codeberg.org/Fkernel653)
 
-**Project:** [GitHub](https://codeberg.org/Fkernel653/fm-dlp) • [PyPI](https://pypi.org/project/fm-dlp)
+**Project:** [Codeberg](https://codeberg.org/Fkernel653/fm-dlp) • [PyPI](https://pypi.org/project/fm-dlp)
