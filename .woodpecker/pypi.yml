@@ -1,0 +1,13 @@
+when:
+  - event: tag
+
+steps:
+  - name: pypi
+    image: python:3.12-slim
+    environment:
+      UV_PUBLISH_TOKEN:
+        from_secret: PYPI_API_TOKEN
+    commands:
+      - pip install uv
+      - uv build
+      - uv publish --token "$UV_PUBLISH_TOKEN"
