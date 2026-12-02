@@ -44,7 +44,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["ruff", "uv", "pyinstaller", "pystrip"]
+dev = ["ruff", "uv", "pyinstaller"]
 
 [tool.ruff.lint]
 ignore = ["BLE001"]
