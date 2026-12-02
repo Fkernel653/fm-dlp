@@ -28,7 +28,7 @@ steps:
     commands:
       - pip install uv
       - uv sync --frozen
-      - source .venv/bin/activate
+      - . .venv/bin/activate
       - uv pip install pyinstaller
       - pyinstaller -F --optimize 2 --collect-data ytmusicapi --name fm-dlp-linux-arm64 fm_dlp/__main__.py
 
