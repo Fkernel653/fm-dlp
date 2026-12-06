@@ -1,0 +1,18 @@
+when:
+  - event: push
+
+steps:
+  - name: fix-history
+    image: alpine/git
+    commands:
+      - git fetch --unshallow || git fetch --all
+      - git fsck --full || true
+
+  - name: github
+    image: appleboy/drone-git-push
+    settings:
+      remote: git@github.com:Fkernel653/fm-dlp.git
+      branch: main
+      force: true
+      ssh_key:
+        from_secret: GITHUB_SSH_KEY
