@@ -5,18 +5,19 @@ steps:
   - name: Download Binaries
     image: alpine:3.21
     commands:
-      - set -e
-      - apk add --no-cache curl
+      - |
+        set -e
+        apk add --no-cache curl
 
-      - TAG_NO_V=${CI_COMMIT_TAG##v}
+        TAG_NO_V=${CI_COMMIT_TAG##v}
 
-      - LINUX_FILE="fm-dlp-linux-${TAG_NO_V}-x86_64"
-      - MACOS_FILE="fm-dlp-macos-${TAG_NO_V}-arm64"
-      - WINDOWS_FILE="fm-dlp-windows-${TAG_NO_V}-x86_64.exe"
+        LINUX_FILE="fm-dlp-linux-${TAG_NO_V}-x86_64"
+        MACOS_FILE="fm-dlp-macos-${TAG_NO_V}-arm64"
+        WINDOWS_FILE="fm-dlp-windows-${TAG_NO_V}-x86_64.exe"
 
-      - curl -fsSL -o "$CI_WORKSPACE/$LINUX_FILE" "https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/${LINUX_FILE}"
-      - curl -fsSL -o "$CI_WORKSPACE/$MACOS_FILE" "https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/${MACOS_FILE}"
-      - curl -fsSL -o "$CI_WORKSPACE/$WINDOWS_FILE" "https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/${WINDOWS_FILE}"
+        curl -fsSL -o "$CI_WORKSPACE/$LINUX_FILE" "https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/${LINUX_FILE}"
+        curl -fsSL -o "$CI_WORKSPACE/$MACOS_FILE" "https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/${MACOS_FILE}"
+        curl -fsSL -o "$CI_WORKSPACE/$WINDOWS_FILE" "https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/${WINDOWS_FILE}"
 
   - name: Upload to Codeberg Release
     image: woodpeckerci/plugin-release
