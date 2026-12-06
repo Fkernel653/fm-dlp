@@ -35,4 +35,4 @@ Usage Examples:
 For more information, visit: https://github.com/Fkernel653/fm-dlp
 """
 
-__version__ = "4.9.6.7"
+__version__ = "4.9.6.8"
