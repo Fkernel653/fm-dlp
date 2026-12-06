@@ -63,7 +63,7 @@ jobs:
           esac
 
       - uses: softprops/action-gh-release@${{ steps.v.outputs.release }}
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || github.event_name == 'push'
         with: { files: "dist/fm-dlp-*" }
         env: { GITHUB_TOKEN: "${{ secrets.TOKEN }}" }
 
