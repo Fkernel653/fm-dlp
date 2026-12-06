@@ -58,7 +58,7 @@ jobs:
         run: echo "version=$(grep -m1 '^version = ' pyproject.toml | cut -d'"' -f2)" >> $GITHUB_OUTPUT
 
       - shell: bash
-        run: uv run pyinstaller --optimization 2 -F --collect-data ytmusicapi --name fm-dlp fm_dlp/__main__.py
+        run: uv run pyinstaller --optimize 2 -F --collect-data ytmusicapi --name fm-dlp fm_dlp/__main__.py
 
       - name: Rename with version + arch
         shell: bash
