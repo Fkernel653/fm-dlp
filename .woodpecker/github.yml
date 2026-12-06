@@ -1,5 +1,5 @@
 when:
-  - event: push
+  - event: tag
 
 steps:
   - name: fix-history
