@@ -8,6 +8,11 @@ steps:
       - git fetch --unshallow || git fetch --all
       - git fsck --full || true
 
+  - name: remove-existing-tag
+    image: alpine/git
+    commands:
+      - git tag -d "${CI_COMMIT_TAG}" || true
+
   - name: github
     image: appleboy/drone-git-push
     settings:
