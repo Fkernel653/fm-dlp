@@ -24,7 +24,7 @@ steps:
       api_key:
         from_secret: CODEBERG_TOKEN
       files:
-        - "fm-dlp-linux-*-x86_64"
-        - "fm-dlp-macos-*-arm64"
-        - "fm-dlp-windows-*-x86_64.exe"
+        - "$CI_WORKSPACE/fm-dlp-linux-${CI_COMMIT_TAG##v}-x86_64"
+        - "$CI_WORKSPACE/fm-dlp-macos-${CI_COMMIT_TAG##v}-arm64"
+        - "$CI_WORKSPACE/fm-dlp-windows-${CI_COMMIT_TAG##v}-x86_64.exe"
       file-exists: overwrite
