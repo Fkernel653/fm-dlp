@@ -12,11 +12,11 @@ steps:
         sleep 120
 
         curl -fsSL -o "$CI_WORKSPACE/fm-dlp-linux-${CI_COMMIT_TAG##v}-x86_64" \
-          "https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/fm-dlp-linux-${CI_COMMIT_TAG##v}-x86_64"
+          https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/fm-dlp-linux-${CI_COMMIT_TAG##v}-x86_64
         curl -fsSL -o "$CI_WORKSPACE/fm-dlp-macos-${CI_COMMIT_TAG##v}-arm64" \
-          "https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/fm-dlp-macos-${CI_COMMIT_TAG##v}-arm64"
+          https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/fm-dlp-macos-${CI_COMMIT_TAG##v}-arm64
         curl -fsSL -o "$CI_WORKSPACE/fm-dlp-windows-${CI_COMMIT_TAG##v}-x86_64.exe" \
-          "https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/fm-dlp-windows-${CI_COMMIT_TAG##v}-x86_64.exe"
+          https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/fm-dlp-windows-${CI_COMMIT_TAG##v}-x86_64.exe
 
   - name: Upload to Codeberg Release
     image: woodpeckerci/plugin-release
