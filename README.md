@@ -328,7 +328,7 @@ Examples of formatting search results from different sources. Click each example
 
 ## License & Acknowledgments
 
-[AGPLv3 License](LICENSE) — Built with:
+[AGPL-3.0-or-later License](LICENSE) — Built with:
 
 | Library                                             | Purpose                      | License                         |
 | :-------------------------------------------------- | :--------------------------- | :------------------------------ |
@@ -336,6 +336,6 @@ Examples of formatting search results from different sources. Click each example
 | [mutagen](https://github.com/quodlibet/mutagen)     | Audio metadata handling      | GPL-2.0-or-later                |
 | [ytmusicapi](https://github.com/sigma67/ytmusicapi) | Unofficial YouTube Music API | MIT                             |
 
-**Author:** [Fkernel653](https://codeberg.org/Fkernel653)
+**Author:** [Codeberg](https://codeberg.org/Fkernel653) • [GitHub](https://github.com/Fkernel653)
 
-**Project:** [Codeberg](https://codeberg.org/Fkernel653/fm-dlp) • [PyPI](https://pypi.org/project/fm-dlp)
+**Project:** [Codeberg](https://codeberg.org/Fkernel653/fm-dlp.git) • [GitHub](https://github.com/Fkernel653/fm-dlp.git) • [PyPI](https://pypi.org/project/fm-dlp)
