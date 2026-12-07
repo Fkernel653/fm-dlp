@@ -21,34 +21,13 @@ jobs:
         python-version: ["3.14"]
 
     steps:
-      - name: Resolve action versions
-        id: v
-        shell: bash
-        run: |
-          gh() { curl -s "https://api.github.com/repos/$1/releases/latest" | jq -r '.tag_name'; }
-          {
-            echo "checkout=$(gh actions/checkout)"
-            echo "python=$(gh actions/setup-python)"
-            echo "release=$(gh softprops/action-gh-release)"
-            echo "artifact=$(gh actions/upload-artifact)"
-            echo "uv=$(gh astral-sh/setup-uv)"
-          } >> $GITHUB_OUTPUT
-
-      - name: Log resolved versions
-        run: |
-          echo "checkout: ${{ steps.v.outputs.checkout }}"
-          echo "setup-python: ${{ steps.v.outputs.python }}"
-          echo "gh-release: ${{ steps.v.outputs.release }}"
-          echo "upload-artifact: ${{ steps.v.outputs.artifact }}"
-          echo "setup-uv: ${{ steps.v.outputs.uv }}"
-
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { submodules: recursive }
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "${{ matrix.python-version }}" }
 
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
 
       - run: uv pip install --system . pyinstaller
 
@@ -65,17 +44,17 @@ jobs:
         run: |
           V="${{ steps.ver.outputs.version }}"; A=$(uname -m)
           case "${{ matrix.os }}" in
-            windows-latest) mv dist/fm-dlp.exe dist/fm-dlp-$V-windows-$A.exe ;;
             ubuntu-latest)  mv dist/fm-dlp     dist/fm-dlp-$V-linux-$A ;;
             macos-latest)   mv dist/fm-dlp     dist/fm-dlp-$V-macos-$A ;;
+            windows-latest) mv dist/fm-dlp.exe dist/fm-dlp-$V-windows-$A.exe ;;
           esac
 
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         if: github.event_name == 'release' || github.event_name == 'push'
         with: { files: "dist/fm-dlp-*" }
         env: { GITHUB_TOKEN: "${{ secrets.TOKEN }}" }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.event_name == 'workflow_dispatch'
         with:
           name: fm-dlp-${{ matrix.os }}
