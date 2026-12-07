@@ -5,8 +5,16 @@
 [![License](https://img.shields.io/badge/License-AGPLv3-00b96b?style=for-the-badge&logo=gnu&logoColor=white)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-9cf?style=for-the-badge)](<>)
 [![Ruff](https://img.shields.io/badge/Code%20Style-Ruff-ff69b4?logo=ruff&logoColor=fff&style=for-the-badge)](https://docs.astral.sh/ruff)
+[![Download](https://img.shields.io/badge/Which%20file%20to%20download%3F-FF6F00?style=for-the-badge&logo=github&logoColor=fff)](https://github.com/Fkernel653/fm-dlp/releases/latest)
 
 **fm-dlp** is a CLI tool for searching YouTube/YTMusic and downloading audio/video from [1000+ sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
+
+### About the name
+
+- **`fm`** — _FuckMusic_, in the spirit of **fsociety** from _Mr. Robot_. The project was originally created for downloading music.
+- **`-dlp`** — from **yt-dlp**, indicating that fm-dlp uses yt-dlp as its core engine.
+
+So **fm-dlp** = _FuckMusic downloader powered by yt-dlp_.
 
 ---
 
@@ -330,12 +338,12 @@ Examples of formatting search results from different sources. Click each example
 
 [AGPL-3.0-or-later License](LICENSE) — Built with:
 
-| Library                                             | Purpose                      | License                         |
-| :-------------------------------------------------- | :--------------------------- | :------------------------------ |
-| [yt-dlp](https://github.com/yt-dlp/yt-dlp)          | Video/Audio downloader       | Unlicense (source & PyPI wheel) |
-| [mutagen](https://github.com/quodlibet/mutagen)     | Audio metadata handling      | GPL-2.0-or-later                |
-| [ytmusicapi](https://github.com/sigma67/ytmusicapi) | Unofficial YouTube Music API | MIT                             |
+| Library                                             | Purpose                      | License                                                                    |
+| :-------------------------------------------------- | :--------------------------- | :------------------------------------------------------------------------- |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp)          | Video/Audio downloader       | [Unlicense](https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE)          |
+| [mutagen](https://github.com/quodlibet/mutagen)     | Audio metadata handling      | [GPL-2.0-or-later](https://github.com/quodlibet/mutagen/blob/main/COPYING) |
+| [ytmusicapi](https://github.com/sigma67/ytmusicapi) | Unofficial YouTube Music API | [MIT](https://github.com/sigma67/ytmusicapi/blob/main/LICENSE)             |
 
-**Author:** [Codeberg](https://codeberg.org/Fkernel653) • [GitHub](https://github.com/Fkernel653)
+**Author:** Fkernel653 — [Codeberg](https://codeberg.org/Fkernel653) • [GitHub](https://github.com/Fkernel653)
 
 **Project:** [Codeberg](https://codeberg.org/Fkernel653/fm-dlp.git) • [GitHub](https://github.com/Fkernel653/fm-dlp.git) • [PyPI](https://pypi.org/project/fm-dlp)
