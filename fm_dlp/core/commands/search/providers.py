@@ -129,7 +129,7 @@ class YouTubeProvider(BaseProvider):
         return f"ytsearch{limit}:{search_type}:{query}"
 
     def _extract_results(self, query: str, limit: int, is_track: bool) -> list[Any]:
-        from yt_dlp import YoutubeDL, _Params
+        from yt_dlp import YoutubeDL
 
         with YoutubeDL(self._ytdl_opts()) as ydl:
             info = ydl.extract_info(
