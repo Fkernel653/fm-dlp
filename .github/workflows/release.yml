@@ -53,9 +53,3 @@ jobs:
         if: github.event_name == 'release' || github.event_name == 'push'
         with: { files: "dist/fm-dlp-*" }
         env: { GITHUB_TOKEN: "${{ secrets.TOKEN }}" }
-
-      - uses: actions/upload-artifact@v7
-        if: github.event_name == 'workflow_dispatch'
-        with:
-          name: fm-dlp-${{ matrix.os }}
-          path: dist/fm-dlp-*
