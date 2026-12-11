@@ -2,7 +2,7 @@ from typing import Any
 
 from ..commands.downloader.params import DownloadParams
 from ..io import echo, echo_error, set_colors, success
-from .config_manager import ConfigManager
+from .manager import ConfigManager
 from .params import ConfigParams
 
 

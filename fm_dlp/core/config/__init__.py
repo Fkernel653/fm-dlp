@@ -37,7 +37,7 @@ Example:
     '/downloads'
 """
 
-from .config_manager import CONFIG_FILE, ConfigManager, TOMLSerializer
+from .manager import CONFIG_FILE, ConfigManager, TOMLSerializer
 from .parametrs import ParametersManager
 from .params import ConfigParams
 from .path import PathManager
