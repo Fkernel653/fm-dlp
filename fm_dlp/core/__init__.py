@@ -1,7 +1,7 @@
 from .commands.downloader.downloader import Download, DownloadParams, run_downloader
 from .commands.search import Search
-from .utils import echo
-from .utils.config import ConfigParams, PathManager
+from .config import ConfigParams, PathManager
+from .io import echo
 
 __all__ = [
     "ConfigParams",
