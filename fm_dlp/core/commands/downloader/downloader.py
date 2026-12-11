@@ -62,9 +62,9 @@ class Download:
         from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
         if self.c["only_video"] or self.codec in VIDEO_CONTAINERS:
-            return ProcessPoolExecutor(max_workers=self.jobs)
+            return ProcessPoolExecutor(self.jobs)
         else:
-            return ThreadPoolExecutor(max_workers=self.jobs)
+            return ThreadPoolExecutor(self.jobs)
 
     async def __aenter__(self):
         return self
