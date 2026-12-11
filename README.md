@@ -12,7 +12,7 @@
 ### About the name
 
 - **`fm`** — _FuckMusic_, in the spirit of **fsociety** from _Mr. Robot_. The project was originally created for downloading music.
-- **`-dlp`** — from **yt-dlp**, indicating that fm-dlp uses yt-dlp as its core engine.
+- **`-dlp`** — from **yt-dlp**, indicating that fm-dlp uses [yt-dlp](https://github.com/yt-dlp/yt-dlp) as its core engine.
 
 So **fm-dlp** = _FuckMusic downloader powered by yt-dlp_.
 
@@ -179,19 +179,19 @@ Search for tracks, albums, and videos:
 
 ```bash
 # Search for tracks on YouTube Music
-fm-dlp search "Sewerslvt" --limit 5
+fm-dlp search "Flatsound - A Dream" --limit 1
 
 # Search for albums
-fm-dlp search "Skitzofrenia Simulation" --album --limit 1
+fm-dlp search "Somewhere in the Distance, Somewhere Toward the Mountains" --album --limit 1
 
 # Search for videos on YouTube
-fm-dlp search "Psychology" --yt-video --limit 1
+fm-dlp search "Andrey Kurpatov" --yt-video
 
 # Get raw data for scripting
-fm-dlp search "Willix" --raw
+fm-dlp search "Aurenth" --raw
 
 # Get only URLs for batch processing
-fm-dlp search "ativansocial" --only-url > urls.txt
+fm-dlp search "Sewerslvt" --only-url > urls.txt
 ```
 
 </details>
@@ -266,7 +266,7 @@ Examples of formatting search results from different sources. Click each example
     1. A Dream
         ├─ Somewhere in the Distance, Somewhere Toward the Mountains
         ├─ Flatsound
-        ├─ 4M │ 2:51
+        ├─ 4,6M │ 2:51
         └─ https://music.youtube.com/watch?v=DVDiOMoW0wU
           ──────────────────────────────────────────────────
 
@@ -284,11 +284,11 @@ Examples of formatting search results from different sources. Click each example
 <summary>YTMusic (Album)</summary>
 
 ```
-    1. Skitzofrenia Simulation
-        ├─ Sewerslvt
-        ├─ 2021
-        └─ https://music.youtube.com/playlist?list=OLAK5uy_kXLBb5YlVizbrgXAHwTgarL5HYC3usuYA
-          ──────────────────────────────────────────────────
+    1. Somewhere in the Distance, Somewhere Toward the Mountains
+        ├─ Flatsound
+        ├─ 2019
+        └─ https://music.youtube.com/playlist?list=OLAK5uy_np11TrSf2DNWB8EcFp8X4pKqGCbSiS_zQ
+           ──────────────────────────────────────────────────
 
     N. Title
         ├─ Artist
@@ -303,11 +303,11 @@ Examples of formatting search results from different sources. Click each example
 <summary>YouTube (Video)</summary>
 
 ```
-    1. Silence , I'm Dying.
-        ├─ Willix
-        ├─ 587,740 │ 2:05
-        └─ https://youtu.be/oSOaz5yaBM8
-          ──────────────────────────────────────────────────
+    1. flatsound | a dream
+        ├─ flatsound
+        ├─ 970,989 │ 2:51
+        └─ https://youtu.be/GMY8w08VEM0
+           ──────────────────────────────────────────────────
 
     N. Title
         ├─ Artist
