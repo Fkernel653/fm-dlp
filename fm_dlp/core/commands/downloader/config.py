@@ -10,7 +10,7 @@ class DownloadConfig:
     def __init__(self, params: DownloadParams):
         self.params = params
         self.params_manager = ParametersManager(
-            ConfigParams(params.quiet, params.color, params.config_file)
+            ConfigParams(True, params.color, params.config_file)
         )
 
     def apply_config(self) -> dict[str, Any]:
