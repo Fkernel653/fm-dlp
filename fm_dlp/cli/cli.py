@@ -47,7 +47,7 @@ def main():
 
         if args.command == "config":
             """Persist the download directory to the config file."""
-            from fm_dlp.core.utils.config import ConfigParams, PathManager
+            from fm_dlp.core.config import ConfigParams, PathManager
 
             PathManager(ConfigParams(args.quiet, color, args.config_file)).set_path(
                 args.path

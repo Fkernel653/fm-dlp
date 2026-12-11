@@ -1,6 +1,6 @@
 from collections.abc import Generator
 
-from ...utils.colors import error, set_colors
+from ...io import error, set_colors
 
 
 class Search:

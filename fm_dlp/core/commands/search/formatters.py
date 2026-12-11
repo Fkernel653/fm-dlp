@@ -1,4 +1,6 @@
-from ...utils.colors import BOLD_CYAN, BOLD_RED, BOLD_WHITE, GRAY, RESET
+from typing import Any
+
+from ...io import BOLD_CYAN, BOLD_RED, BOLD_WHITE, GRAY, RESET
 
 
 class ResultFormatter:
@@ -71,22 +73,29 @@ class ResultFormatter:
         return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 
     @staticmethod
-    def extract_artist(item: dict[str, list[str]]) -> str:
+    def extract_artist(item: dict[str, Any]) -> str:
         """
         Extract artist name from a YouTube Music API response item.
 
         Parses the nested "artists" structure commonly found in ytmusicapi responses.
         If the artist list exists and is non-empty, returns the first artist's name;
-        otherwise returns "Unknown Artist" as a fallback.
+        otherwise returns "N/A" as a fallback.
 
         Args:
             item (dict): A search result item from YouTube Music API.
 
         Returns:
-            str: The artist name or "Unknown Artist" if not found.
+            str: The artist name or "N/A" if not found.
         """
         artists = item.get("artists", [])
-        return artists[0].get("name", "N/A")
+        if not artists:
+            return "N/A"
+        if isinstance(artists, list):
+            first = artists[0]
+            if isinstance(first, dict):
+                return first.get("name", "N/A")
+            return str(first) if first else "N/A"
+        return "N/A"
 
     def fmt_result(
         self,

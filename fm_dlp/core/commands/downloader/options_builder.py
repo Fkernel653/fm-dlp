@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Any
 
-from ...utils import (
+from ...codecs import (
     AUDIO_CODECS,
     VIDEO_CONTAINER_AUDIO_MAP,
     VIDEO_CONTAINERS,
@@ -47,8 +47,8 @@ class OptionsBuilder:
         defaults, config-file overrides, and CLI values are already merged
         before this method is called.
         """
-        from ...utils.config.params import ConfigParams
-        from ...utils.config.path import PathManager
+        from ...config.params import ConfigParams
+        from ...config.path import PathManager
 
         config_params = ConfigParams(True, self.params.color, self.params.config_file)
         path = Path(PathManager(params=config_params).get_path())

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from ...utils import echo, echo_error, info
+from ...io import echo, echo_error, info
 
 
 class URLParser:

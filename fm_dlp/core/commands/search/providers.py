@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from collections.abc import Generator
 from typing import Any
 
-from ...utils import error
+from ...io import error
 from .formatters import ResultFormatter
 
 

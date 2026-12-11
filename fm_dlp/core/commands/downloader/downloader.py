@@ -1,8 +1,8 @@
 import asyncio
 
-from ...utils import (
+from ...codecs import VIDEO_CONTAINERS
+from ...io import (
     BOLD_YELLOW,
-    VIDEO_CONTAINERS,
     echo,
     info,
     set_colors,

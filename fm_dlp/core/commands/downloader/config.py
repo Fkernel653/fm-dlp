@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...utils.config import ConfigParams, ParametersManager
+from ...config import ConfigParams, ParametersManager
 from .params import DownloadParams
 
 
