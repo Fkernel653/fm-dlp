@@ -39,13 +39,19 @@ class ConfigManager:
     """
 
     def __init__(self, params: ConfigParams):
-        self.params = params
-        if params.config_file is None or not params.config_file.endswith(".toml"):
-            if params.config_file is not None and not self.params.quiet:
+        if params.config_file is None:
+            return
+        c = params.config_file
+
+        if not c.endswith(".toml"):
+            if not params.quiet:
                 echo_error("Config file is corrupted. Creating new one...", False)
-            self.config_file = CONFIG_FILE
+            c = CONFIG_FILE
         else:
-            self.config_file = Path(params.config_file).expanduser()
+            c = Path(params.config_file).expanduser()
+        params.config_file = str(c)
+        self.config_file = c
+
         set_colors(params.color)
 
     def load_config(self) -> dict[str, Any]:
@@ -58,8 +64,7 @@ class ConfigManager:
             content = self.config_file.read_text("utf-8")
             return tomllib.loads(content)
         except (tomllib.TOMLDecodeError, OSError):
-            if not self.params.quiet:
-                echo_error("Config file is corrupted. Creating new one...", False)
+            echo_error("Config file is corrupted. Creating new one...", False)
             return {}
 
     def update_config(self, data: dict[str, Any]) -> bool:
