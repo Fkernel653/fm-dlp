@@ -39,24 +39,19 @@ class PathManager:
             input_path = str(Path(path).expanduser().resolve())
 
             if not Path(input_path).is_dir():
-                if not self.params.quiet:
-                    echo_error("Please enter the correct path!")
-                return
+                echo_error("Please enter the correct path!")
 
             config = self.config_manager.load_config()
             config[self.path_key] = input_path
 
             if not self.config_manager.update_config(config):
-                if not self.params.quiet:
-                    echo_error(f"Failed to write {self.config_manager.config_file}")
-                return
+                echo_error(f"Failed to write {self.config_manager.config_file}")
 
             if not self.params.quiet:
                 echo(success("Configuration saved successfully"))
 
         except OSError as e:
-            if not self.params.quiet:
-                echo_error(f"Failed to save configuration: {e}")
+            echo_error(f"Failed to save configuration: {e}")
 
     def get_path(self) -> str:
         """
@@ -71,16 +66,16 @@ class PathManager:
             str: The resolved download directory path.
         """
         if not self.config_manager.config_file.exists():
-            if not self.params.quiet:
-                echo_error("Failed to find configuration file. Home directory is used!")
+            echo_error(
+                "Failed to find configuration file. Home directory is used!", False
+            )
             return str(Path.home())
 
         data = self.config_manager.load_config()
         download_path = data.get(self.path_key)
 
         if not download_path or not Path(str(download_path)).is_dir():
-            if not self.params.quiet:
-                echo_error("Failed to find download path. Home directory is used!")
+            echo_error("Failed to find download path. Home directory is used!", False)
             return str(Path.home())
 
         return str(download_path)

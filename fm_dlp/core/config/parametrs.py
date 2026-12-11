@@ -67,10 +67,9 @@ class ParametersManager:
             config[self.param_key] = download_params
 
             if not self.config_manager.update_config(config):
-                if not self.params.quiet:
-                    echo_error(
-                        f"Failed to write {self.config_manager.config_file}",
-                    )
+                echo_error(
+                    f"Failed to write {self.config_manager.config_file}",
+                )
                 return False
 
             if not self.params.quiet:
@@ -79,8 +78,7 @@ class ParametersManager:
             return True
 
         except OSError as e:
-            if not self.params.quiet:
-                echo_error(f"Failed to save configuration: {e}")
+            echo_error(f"Failed to save configuration: {e}")
             return False
 
     def get_parameters(self) -> dict[str, Any]:

@@ -44,8 +44,7 @@ class ConfigManager:
         c = params.config_file
 
         if not c.endswith(".toml"):
-            if not params.quiet:
-                echo_error("Config file is corrupted. Creating new one...", False)
+            echo_error("Config file is corrupted. Creating new one...", False)
             c = CONFIG_FILE
         else:
             c = Path(params.config_file).expanduser()
