@@ -40,16 +40,16 @@ class ConfigManager:
 
     def __init__(self, params: ConfigParams):
         if params.config_file is None:
-            return
-        c = params.config_file
-
-        if not c.endswith(".toml"):
-            echo_error("Config file is corrupted. Creating new one...", False)
-            c = CONFIG_FILE
+            self.config_file = CONFIG_FILE
         else:
-            c = Path(params.config_file).expanduser()
-        params.config_file = str(c)
-        self.config_file = c
+            c = params.config_file
+            if not c.endswith(".toml"):
+                echo_error("Config file is corrupted. Creating new one...", False)
+                c = CONFIG_FILE
+            else:
+                c = Path(c).expanduser()
+            params.config_file = str(c)
+            self.config_file = c
 
         set_colors(params.color)
 
