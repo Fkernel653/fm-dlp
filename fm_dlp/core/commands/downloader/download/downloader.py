@@ -1,18 +1,10 @@
-import asyncio
-
-from ...codecs import VIDEO_CONTAINERS
-from ...io import (
-    BOLD_YELLOW,
-    echo,
-    info,
-    set_colors,
-    styled,
-    success,
-)
-from .config import DownloadConfig
-from .options_builder import OptionsBuilder
-from .params import DownloadParams
-from .url_parser import URLParser
+from ....io import echo, set_colors
+from ..config import DownloadConfig
+from ..params import DownloadParams
+from ..parser import URLParser
+from .executor import Executor
+from .iterator import Iterator
+from .sync_download import Sync
 
 
 class Download:
@@ -56,36 +48,23 @@ class Download:
 
         set_colors(params.color)
 
-        self._YoutubeDL = None
-
-    def _get_executor(self):
-        from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-
-        if self.c["only_video"] or self.codec in VIDEO_CONTAINERS:
-            return ProcessPoolExecutor(self.jobs)
-        else:
-            return ThreadPoolExecutor(self.jobs)
+        self._executor = Executor(self.c)
+        self._sync = Sync(self.params, self.c)
+        self._iterator = Iterator(
+            self._url_list,
+            self.jobs,
+            self._sync.download_url,
+        )
 
     async def __aenter__(self):
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):
-        self._get_executor().shutdown(wait=True, cancel_futures=False)
+        self._executor.get_executor().shutdown(wait=True, cancel_futures=False)
         return False
 
     def __aiter__(self):
-        return self._aiter()
-
-    async def _aiter(self):
-        s = asyncio.Semaphore(self.jobs)
-
-        async def download_one(url: str):
-            async with s:
-                return await self._download_url(url)
-
-        tasks = [asyncio.create_task(download_one(u)) for u in self._url_list]
-        for task in asyncio.as_completed(tasks):
-            yield await task
+        return self._iterator.aiter()
 
     async def download_all(self) -> None:
         """Download all URLs and echo results as they complete."""
@@ -94,36 +73,6 @@ class Download:
         async for result in self:
             if result is not None:
                 echo(result)
-
-    async def _download_url(self, url: str) -> str | None:
-        if self.codec == "wav" and self.c["metadata"]:
-            self.metadata = False
-            if not self.quiet:
-                echo(info("WAV format doesn't support metadata embedding"))
-
-        if not self.quiet:
-            echo(f"{styled('Starting:', BOLD_YELLOW)} {url}\n")
-
-        await asyncio.to_thread(self._sync_download, url)
-
-        return f"\n{success(url)}" if not self.quiet else None
-
-    def _get_ytdlp(self):
-        if self._YoutubeDL is None:
-            from yt_dlp import YoutubeDL
-
-            self._YoutubeDL = YoutubeDL
-        return self._YoutubeDL
-
-    def _sync_download(self, url: str) -> None:
-        options = OptionsBuilder(
-            self.params,
-            self.conf,
-        ).build()
-
-        YoutubeDL = self._get_ytdlp()
-        with YoutubeDL(options) as ydl:
-            ydl.download([url])
 
 
 async def run_downloader(params: DownloadParams) -> None:

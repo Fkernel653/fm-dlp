@@ -21,10 +21,10 @@ Functions:
 """
 
 from .config import DownloadConfig
-from .downloader import Download, run_downloader
-from .options_builder import OptionsBuilder
+from .download import Download, run_downloader
+from .options import OptionsBuilder
 from .params import DownloadParams
-from .url_parser import URLParser
+from .parser import URLParser
 
 __all__ = [
     "Download",
