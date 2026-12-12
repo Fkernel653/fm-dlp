@@ -87,7 +87,6 @@ def main():
             )
 
             ValidateDownload(
-                args.url,
                 args.quality,
                 path,
                 args.ffmpeg_path,

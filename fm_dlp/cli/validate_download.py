@@ -9,7 +9,6 @@ class ValidateDownload:
 
     def __init__(
         self,
-        url: str,
         quality: str,
         path: str,
         ffmpeg_path: str | None,
@@ -17,7 +16,6 @@ class ValidateDownload:
         color: bool,
     ) -> None:
         """Store parameters and configure colored output."""
-        self.url = url
         self.quality = quality
         self.path = path
         self.ffmpeg_path = ffmpeg_path
@@ -25,33 +23,6 @@ class ValidateDownload:
         self.color = color
 
         set_colors(color)
-
-    def _validate_url(self) -> None:
-        """Validate URL or file path."""
-        if self.url.startswith(("http://", "https://")):
-            self._check(
-                len(self.url) > 7,
-                f"Invalid URL: '{self.url}'",
-                "Must start with 'http://' or 'https://' and contain a valid address",
-            )
-            return
-
-        if os.path.exists(self.url):
-            self._check(
-                os.path.isfile(self.url),
-                f"Path exists but is not a file: '{self.url}'",
-                "Must be a URL (http:// or https://) or a path to a text file containing URLs",
-            )
-            self._check(
-                os.path.getsize(self.url) > 0,
-                f"URL file is empty: '{self.url}'",
-            )
-            return
-
-        self._fail(
-            f"Invalid URL or file: '{self.url}'",
-            "Must start with 'http://' or 'https://' and contain a valid address",
-        )
 
     def _validate_quality(self) -> None:
         """Validate video quality parameter."""
@@ -173,7 +144,6 @@ class ValidateDownload:
 
     def validate(self) -> None:
         """Validate all download parameters."""
-        self._validate_url()
         self._validate_quality()
         self._validate_path()
         self._validate_cookies()
