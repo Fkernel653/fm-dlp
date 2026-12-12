@@ -32,7 +32,7 @@ Usage Examples:
     fm-dlp search "query"
     fm-dlp download "URL"
 
-For more information, visit: https://github.com/Fkernel653/fm-dlp
+For more information, visit: https://codeberg.org/Fkernel653/fm-dlp
 """
 
-__version__ = "4.9.9"
+__version__ = "4.9.9.1"
