@@ -1,4 +1,4 @@
-from .commands.downloader.downloader import Download, DownloadParams, run_downloader
+from .commands.downloader import Download, DownloadParams, run_downloader
 from .commands.search import Search
 from .config import ConfigParams, PathManager
 from .io import echo
