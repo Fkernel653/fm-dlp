@@ -77,8 +77,6 @@ def main():
                 run_downloader,
             )
 
-            from .validate_download import ValidateDownload
-
             path = (
                 args.path
                 or PathManager(
@@ -86,13 +84,9 @@ def main():
                 ).get_path()
             )
 
-            ValidateDownload(
-                args.quality,
-                path,
-                args.ffmpeg_path,
-                args.cookies,
-                color,
-            ).validate()
+            from .validate_download import validate_ffmpeg
+
+            validate_ffmpeg(args.ffmpeg_path, color)
 
             import asyncio
 
