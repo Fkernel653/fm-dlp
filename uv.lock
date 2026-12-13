@@ -169,7 +169,7 @@ wheels = [
 
 [[package]]
 name = "fm-dlp"
-version = "4.9.9.2.5"
+version = "4.9.9.2.6"
 source = { editable = "." }
 dependencies = [
     { name = "mutagen" },
@@ -177,7 +177,7 @@ dependencies = [
     { name = "ytmusicapi" },
 ]
 
-[package.optional-dependencies]
+[package.dev-dependencies]
 dev = [
     { name = "pyinstaller" },
     { name = "ruff" },
@@ -187,13 +187,16 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "mutagen" },
-    { name = "pyinstaller", marker = "extra == 'dev'" },
-    { name = "ruff", marker = "extra == 'dev'" },
-    { name = "uv", marker = "extra == 'dev'" },
     { name = "yt-dlp" },
     { name = "ytmusicapi" },
 ]
-provides-extras = ["dev"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pyinstaller" },
+    { name = "ruff" },
+    { name = "uv" },
+]
 
 [[package]]
 name = "idna"
