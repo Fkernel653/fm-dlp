@@ -6,9 +6,6 @@ when:
 
 matrix:
   include:
-    - platform: linux/amd64
-      image_suffix: x86_64
-      arch_name: amd64
     - platform: linux/arm64
       image_suffix: aarch64
       arch_name: arm64
