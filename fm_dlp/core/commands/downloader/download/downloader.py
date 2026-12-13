@@ -1,9 +1,9 @@
+from typing import Any
+
 from ....io import echo, set_colors
 from ..config import DownloadConfig
 from ..params import DownloadParams
 from ..parser import URLParser
-from .executor import Executor
-from .iterator import Iterator
 from .sync_download import Sync
 
 
@@ -40,31 +40,44 @@ class Download:
         self.conf.save_config()
 
         self.c = self.conf.apply_config()
-        self.codec = self.c["codec"]
-        self.jobs = self.c["jobs"]
-        self.quiet = self.c["quiet"]
+        self.j = self.c["jobs"]
 
-        self._url_list = URLParser(params.url, self.quiet).parse()
+        self._url_list = URLParser(params.url, self.c["quiet"]).parse()
 
         set_colors(params.color)
 
-        self._executor = Executor(self.c)
+        self._executor = self.get_executor()
         self._sync = Sync(self.params, self.c)
-        self._iterator = Iterator(
-            self._url_list,
-            self.jobs,
-            self._sync.download_url,
-        )
 
     async def __aenter__(self):
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):
-        self._executor.get_executor().shutdown(wait=True, cancel_futures=False)
+        self._executor.shutdown(wait=True, cancel_futures=False)
         return False
 
-    def __aiter__(self):
-        return self._iterator.aiter()
+    async def __aiter__(self):
+        import asyncio
+
+        s = asyncio.Semaphore(self.j)
+
+        async def run(url: str):
+            async with s:
+                return await self._sync.download_url(url)
+
+        tasks = [asyncio.create_task(run(u)) for u in self._url_list]
+        for task in asyncio.as_completed(tasks):
+            yield await task
+
+    def get_executor(self) -> Any:
+        from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+
+        from ....codecs import VIDEO_CONTAINERS
+
+        if self.c["only_video"] or self.c["codec"] in VIDEO_CONTAINERS:
+            return ProcessPoolExecutor(self.j)
+        else:
+            return ThreadPoolExecutor(self.j)
 
     async def download_all(self) -> None:
         """Download all URLs and echo results as they complete."""
