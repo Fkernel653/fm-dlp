@@ -16,6 +16,11 @@
 
 So **fm-dlp** = _FuckMusic downloader powered by yt-dlp_.
 
+### Development Status
+
+> [!IMPORTANT]
+> Until version 5, this project will be written with the help of AI — [DeepSeek](https://www.deepseek.com/). The author does not want to spend time improving this <u>Python</u> project. Version 5 will be a complete rewrite in **Rust** — see [fm-dlp-core-rs](https://codeberg.org/Fkernel653/fm-dlp-core-rs) or [fm-dlp-core-rs (GitHub mirror)](https://github.com/Fkernel653/fm-dlp-core-rs).
+
 ---
 
 ## Table of Contents
