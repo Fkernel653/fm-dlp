@@ -87,16 +87,12 @@ class BaseProvider(ABC):
 
         for num, entry in enumerate(islice(results, limit), 1):
             url = self._extract_url(entry, is_track)
-
             if not url:
                 continue
-
             if only_url:
                 yield url
-            else:
-                formatted = self._fmt_entry(entry, num, is_track)
-                if formatted:
-                    yield formatted
+            elif formatted := self._fmt_entry(entry, num, is_track):
+                yield formatted
 
 
 class YouTubeProvider(BaseProvider):
@@ -175,8 +171,7 @@ class YouTubeMusicProvider(BaseProvider):
     def _extract_url(self, entry: dict[str, Any], is_track: bool) -> str:
         if is_track:
             return f"https://music.youtube.com/watch?v={entry.get('videoId')}"
-        else:
-            return f"https://music.youtube.com/playlist?list={entry.get('playlistId')}"
+        return f"https://music.youtube.com/playlist?list={entry.get('playlistId')}"
 
     def _fmt_entry(self, entry: dict[str, Any], num: int, is_track: bool) -> str | None:
         if is_track:
@@ -191,16 +186,15 @@ class YouTubeMusicProvider(BaseProvider):
                 views=self.formatter.fmt_views(entry.get("views")),
                 duration=self.formatter.fmt_duration(entry.get("duration")),
             )
-        else:
-            return self.formatter.fmt_result(
-                num=num,
-                title=entry.get("title", "Unknown Album"),
-                artist=self.formatter.extract_artist(entry),
-                url=self._extract_url(entry, is_track),
-                is_yt_video=False,
-                is_track=False,
-                year=entry.get("year", "N/A"),
-            )
+        return self.formatter.fmt_result(
+            num=num,
+            title=entry.get("title", "N/A"),
+            artist=self.formatter.extract_artist(entry),
+            url=self._extract_url(entry, is_track),
+            is_yt_video=False,
+            is_track=False,
+            year=entry.get("year", "N/A"),
+        )
 
     def _get_empty_message(self, query: str, is_track: bool) -> str:
         result_type = "tracks" if is_track else "albums"

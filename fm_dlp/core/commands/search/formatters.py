@@ -36,10 +36,8 @@ class ResultFormatter:
         """
         if v is None:
             return "N/A"
-
         if isinstance(v, str):
             return v
-
         return f"{int(float(v)):,}"
 
     @staticmethod
@@ -66,10 +64,8 @@ class ResultFormatter:
         if ":" in d_str:
             return d_str
 
-        s = int(d)
-        h, remainder = divmod(s, 3600)
+        h, remainder = divmod(int(d), 3600)
         m, s = divmod(remainder, 60)
-
         return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 
     @staticmethod
@@ -88,14 +84,12 @@ class ResultFormatter:
             str: The artist name or "N/A" if not found.
         """
         artists = item.get("artists", [])
-        if not artists:
+        if not artists or not isinstance(artists, list):
             return "N/A"
-        if isinstance(artists, list):
-            first = artists[0]
-            if isinstance(first, dict):
-                return first.get("name", "N/A")
-            return str(first) if first else "N/A"
-        return "N/A"
+        first = artists[0]
+        if isinstance(first, dict):
+            return first.get("name", "N/A")
+        return str(first) if first else "N/A"
 
     def fmt_result(
         self,
@@ -134,8 +128,7 @@ class ResultFormatter:
             str: A formatted multi-line string representing the search result.
         """
         c = self._c
-        w = c["w"]
-        g = c["g"]
+        w, g = c["w"], c["g"]
 
         tree = f"    {g}├─"
         corner = f"    {g}└─"
@@ -143,29 +136,21 @@ class ResultFormatter:
         div = f"       {g}{'─' * 50}{c['r']}\n"
 
         lines = [f"\n{c['bc']}{num}. {c['bw']}{title}"]
-
         views = str(kwargs.get("views", "N/A"))
         duration = str(kwargs.get("duration", "N/A"))
 
         if is_yt_video:
-            lines.append(f"{tree} {w + artist}")
-            lines.append(f"{tree} {w + views}{sep}{w + duration}")
-
+            lines += [f"{tree} {w + artist}", f"{tree} {w + views}{sep}{w + duration}"]
         elif is_track:
             album = str(kwargs.get("album", "N/A"))
-            lines.extend(
-                [
-                    f"{tree} {w + album}",
-                    f"{tree} {w + artist}",
-                    f"{tree} {w + views}{sep}{w + duration}",
-                ]
-            )
-
+            lines += [
+                f"{tree} {w + album}",
+                f"{tree} {w + artist}",
+                f"{tree} {w + views}{sep}{w + duration}",
+            ]
         else:
             year = str(kwargs.get("year", "N/A"))
-            lines.extend([f"{tree} {w + artist}", f"{tree} {w + year}"])
+            lines += [f"{tree} {w + artist}", f"{tree} {w + year}"]
 
-        lines.append(f"{corner} {c['br']}{url}")
-        lines.append(div)
-
+        lines += [f"{corner} {c['br']}{url}", div]
         return "\n".join(lines)
