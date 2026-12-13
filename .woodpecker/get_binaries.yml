@@ -1,3 +1,6 @@
+depends_on:
+  - github
+
 when:
   - event: tag
 
@@ -8,7 +11,7 @@ steps:
       - |
         set -e
         apk add --no-cache curl
-        sleep 120
+        sleep 100
 
         curl -fsSL -o "fm-dlp-${CI_COMMIT_TAG##v}-linux-x86_64" \
           https://github.com/Fkernel653/fm-dlp/releases/download/${CI_COMMIT_TAG}/fm-dlp-${CI_COMMIT_TAG##v}-linux-x86_64
@@ -24,7 +27,5 @@ steps:
         from_secret: CODEBERG_TOKEN
       target: main
       files:
-        - fm-dlp-${CI_COMMIT_TAG##v}-linux-x86_64
-        - fm-dlp-${CI_COMMIT_TAG##v}-macos-arm64
-        - fm-dlp-${CI_COMMIT_TAG##v}-windows-x86_64.exe
+        - fm-dlp-*
       file-exists: overwrite
