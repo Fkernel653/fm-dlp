@@ -3,6 +3,25 @@ from typing import Any
 from ...config import ConfigParams, ParametersManager
 from .params import DownloadParams
 
+_FIELDS = (
+    "codec",
+    "kbps",
+    "quality",
+    "jobs",
+    "quiet",
+    "metadata",
+    "keep",
+    "ffmpeg_path",
+    "only_video",
+    "cookies",
+    "remote",
+    "subtitles",
+    "subtitle_langs",
+    "embed_subs",
+    "auto_subs",
+    "ytdlp_args",
+)
+
 
 class DownloadConfig:
     """Configuration container for download settings."""
@@ -28,46 +47,8 @@ class DownloadConfig:
                 metadata, keep, only_video, cookies, remote, subtitles,
                 subtitle_langs, embed_subs, auto_subs, ytdlp_args.
         """
-        if self.params.use_config:
-            conf = self.params_manager.get_parameters()
-            return {
-                "codec": conf.get("codec", self.params.codec),
-                "kbps": conf.get("kbps", self.params.kbps),
-                "quality": conf.get("quality", self.params.quality),
-                "jobs": conf.get("jobs", self.params.jobs),
-                "quiet": conf.get("quiet", self.params.quiet),
-                "metadata": conf.get("metadata", self.params.metadata),
-                "keep": conf.get("keep", self.params.keep),
-                "ffmpeg_path": conf.get("ffmpeg_path", self.params.ffmpeg_path),
-                "only_video": conf.get("only_video", self.params.only_video),
-                "cookies": conf.get("cookies", self.params.cookies),
-                "remote": conf.get("remote", self.params.remote),
-                "subtitles": conf.get("subtitles", self.params.subtitles),
-                "subtitle_langs": conf.get(
-                    "subtitle_langs", self.params.subtitle_langs
-                ),
-                "embed_subs": conf.get("embed_subs", self.params.embed_subs),
-                "auto_subs": conf.get("auto_subs", self.params.auto_subs),
-                "ytdlp_args": conf.get("ytdlp_args", self.params.ytdlp_args),
-            }
-        return {
-            "codec": self.params.codec,
-            "kbps": self.params.kbps,
-            "quality": self.params.quality,
-            "jobs": self.params.jobs,
-            "quiet": self.params.quiet,
-            "metadata": self.params.metadata,
-            "keep": self.params.keep,
-            "ffmpeg_path": self.params.ffmpeg_path,
-            "only_video": self.params.only_video,
-            "cookies": self.params.cookies,
-            "remote": self.params.remote,
-            "subtitles": self.params.subtitles,
-            "subtitle_langs": self.params.subtitle_langs,
-            "embed_subs": self.params.embed_subs,
-            "auto_subs": self.params.auto_subs,
-            "ytdlp_args": self.params.ytdlp_args,
-        }
+        conf = self.params_manager.get_parameters() if self.params.use_config else {}
+        return {f: conf.get(f, getattr(self.params, f)) for f in _FIELDS}
 
     def save_config(self) -> None:
         """
