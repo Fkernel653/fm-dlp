@@ -10,13 +10,11 @@ matrix:
       image_suffix: aarch64
       arch_name: arm64
 
-labels:
-  platform: ${platform}
-
 steps:
   - name: build-linux
     image: quay.io/pypa/manylinux_2_28_${image_suffix}
     commands:
+      - '[ "$(uname -m)" = "aarch64" ] || { echo "ERROR: expected aarch64, got $(uname -m)"; exit 1; }'
       - export PATH=/opt/python/cp314-cp314/bin:$PATH
 
       - pip install --upgrade pip
