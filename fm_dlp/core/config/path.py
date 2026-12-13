@@ -74,7 +74,7 @@ class PathManager:
         data = self.config_manager.load_config()
         download_path = data.get(self.path_key)
 
-        if not download_path or not Path(str(download_path)).is_dir():
+        if not Path(str(download_path)).is_dir():
             echo_error("Failed to find download path. Home directory is used!", False)
             return str(Path.home())
 
