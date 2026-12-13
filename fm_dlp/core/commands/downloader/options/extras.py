@@ -1,6 +1,8 @@
 from pathlib import Path
 from typing import Any
 
+from fm_dlp.core.io import echo_error
+
 from ....codecs import VIDEO_CONTAINERS
 
 
@@ -18,6 +20,8 @@ class Extras:
         cookie_path = Path(cookies)
         if cookie_path.is_file():
             opts["cookiefile"] = str(cookie_path)
+        elif cookie_path.is_dir():
+            echo_error(f"Path exists but is not a file: {cookie_path}")
         else:
             opts["cookiesfrombrowser"] = (cookies,)
 
