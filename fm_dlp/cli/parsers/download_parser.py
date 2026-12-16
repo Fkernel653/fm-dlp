@@ -62,6 +62,12 @@ def create_download_parser(subparsers):
         help="Suppress yt-dlp output messages. Errors will still be shown.",
     )
     add_arg(
+        "--no-warnings",
+        action="store_false",
+        dest="warnings",
+        help="Suppress yt-dlp warnings. Errors will still be shown.",
+    )
+    add_arg(
         "--no-metadata",
         action="store_false",
         dest="metadata",

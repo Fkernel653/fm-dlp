@@ -10,6 +10,7 @@ _FIELDS = (
     "quality",
     "jobs",
     "quiet",
+    "warnings",
     "metadata",
     "keep",
     "ffmpeg_path",

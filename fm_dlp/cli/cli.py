@@ -101,6 +101,7 @@ def main():
                         quality=args.quality,
                         jobs=args.jobs,
                         quiet=args.quiet,
+                        warnings=args.warnings,
                         metadata=args.metadata,
                         keep=args.keep,
                         save=args.save,

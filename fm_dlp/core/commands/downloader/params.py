@@ -19,6 +19,7 @@ class DownloadParams:
         quality: Video quality preset (e.g., '1080p', '720p', 'best').
         jobs: Number of concurrent download workers.
         quiet: Suppress console output if True.
+        warnings: Suppress yt-dlp warnings if False.
         metadata: Embed tags and thumbnails if True.
         keep: Keep intermediate files after download if True.
         save: Persist configuration for future use if True.
@@ -44,6 +45,7 @@ class DownloadParams:
     quality: str
     jobs: int
     quiet: bool
+    warnings: bool
     metadata: bool
     keep: bool
     save: bool

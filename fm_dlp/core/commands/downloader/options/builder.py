@@ -32,7 +32,7 @@ class OptionsBuilder:
 
         base_opts: dict[str, Any] = {
             "quiet": quiet,
-            "no_warnings": quiet,
+            "no_warnings": quiet or not self.applied["warnings"],
             "outtmpl": str(path / "%(title)s.%(ext)s"),
             "concurrent_downloads": jobs,
             "concurrent_fragment_downloads": jobs,
