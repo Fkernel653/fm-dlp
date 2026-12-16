@@ -1,47 +1,36 @@
 from typing import Any
 
 from ..commands.downloader.params import DownloadParams
-from ..io import echo, echo_error, set_colors, success
 from .manager import ConfigManager
-from .params import ConfigParams
 
 
 class ParametersManager:
     """
     Manage download parameters stored in the configuration file.
 
-    This class provides methods to read and write the ``[parameters]``
-    section of the application's TOML configuration. It handles codec,
-    bitrate, quality, job count, and various boolean flags, as well as
-    optional cookies and remote URL values.
-
     Attributes:
-        params (ConfigParams): Configuration parameters (quiet, color, config_file).
+        quiet (bool): Suppress console output if True.
         config_manager (ConfigManager): Underlying config manager.
         param_key (str): Config key for the parameters section.
     """
 
-    def __init__(self, params: ConfigParams):
-        self.params = params
-        self.config_manager = ConfigManager(params)
+    def __init__(self, quiet: bool = False, config_file: str | None = None):
+        self.quiet = quiet
+        self.config_manager = ConfigManager(quiet=quiet, config_file=config_file)
         self.param_key = "parameters"
-        set_colors(params.color)
 
     def set_parameters(self, params: DownloadParams) -> bool:
         """
         Write download parameters to the configuration file.
-
-        Args:
-            params (DownloadParams): Download parameters
-
-        Returns:
-            bool: True if the parameters were saved successfully, False otherwise.
         """
+        from ..io import echo, echo_error, success
+
         try:
             config = self.config_manager.load_config()
 
             download_params: dict[str, Any] = {
                 "codec": params.codec,
+                "container": params.container,
                 "kbps": params.kbps,
                 "quality": params.quality,
                 "jobs": params.jobs,
@@ -72,7 +61,7 @@ class ParametersManager:
                 )
                 return False
 
-            if not self.params.quiet:
+            if not self.quiet:
                 echo(success("Parameters have been successfully saved"))
 
             return True
@@ -84,11 +73,6 @@ class ParametersManager:
     def get_parameters(self) -> dict[str, Any]:
         """
         Retrieve download parameters from the configuration file.
-
-        Returns:
-            dict[str, Any]: A dictionary of stored parameters, or an empty
-            dictionary if the configuration file does not exist or contains
-            no parameters section.
         """
         if not self.config_manager.config_file.exists():
             return {}

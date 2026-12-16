@@ -1,8 +1,7 @@
 from pathlib import Path
 from typing import Any
 
-from ..io import echo_error, set_colors
-from .params import ConfigParams
+from ..io import echo_error
 
 
 def get_config_dir(dir_name: str = "fm-dlp") -> Path:
@@ -32,26 +31,26 @@ class ConfigManager:
     Manage application configuration stored in a TOML file.
 
     Attributes:
-        params (ConfigParams): Configuration parameters (quiet, color, config_file).
+        quiet (bool): Suppress console output if True.
         config_file (Path): Resolved path to the TOML config file. Falls back
-            to the platform-specific default when ``params.config_file`` is
-            missing or not a ``.toml`` file.
+            to the platform-specific default when ``config_file`` is missing
+            or not a ``.toml`` file.
     """
 
-    def __init__(self, params: ConfigParams):
-        if params.config_file is None:
+    def __init__(self, quiet: bool = False, config_file: str | None = None):
+        self.quiet = quiet
+
+        if config_file is None:
             self.config_file = CONFIG_FILE
         else:
-            c = params.config_file
+            c = config_file
             if not c.endswith(".toml"):
-                echo_error("Config file is corrupted. Creating new one...", False)
+                if not self.quiet:
+                    echo_error("Config file is corrupted. Creating new one...", False)
                 c = CONFIG_FILE
             else:
                 c = Path(c).expanduser()
-            params.config_file = str(c)
             self.config_file = c
-
-        set_colors(params.color)
 
     def load_config(self) -> dict[str, Any]:
         """Load and parse the TOML config. Returns {} if missing/corrupted."""
@@ -63,7 +62,8 @@ class ConfigManager:
             content = self.config_file.read_text("utf-8")
             return tomllib.loads(content)
         except (tomllib.TOMLDecodeError, OSError):
-            echo_error("Config file is corrupted. Creating new one...", False)
+            if not self.quiet:
+                echo_error("Config file is corrupted. Creating new one...", False)
             return {}
 
     def update_config(self, data: dict[str, Any]) -> bool:
@@ -80,29 +80,12 @@ class ConfigManager:
 class TOMLSerializer:
     """
     Serializes Python dictionaries to TOML format.
-
-    This class provides methods to convert Python data structures (str and dict) into TOML string representation.
-
-    Example:
-        >>> serializer = TOMLSerializer()
-        >>> data = {"name": "fm-dlp", "enabled": True, "paths": ["/downloads"]}
-        >>> toml_str = serializer.dumps(data)
-        >>> print(toml_str)
-        name = "fm-dlp"
-        enabled = true
-        paths = ["/downloads"]
     """
 
     @classmethod
     def dumps(cls, data: dict[str, Any]) -> str:
         """
         Serialize a dictionary to a TOML string.
-
-        Args:
-            data: Dictionary to serialize.
-
-        Returns:
-            TOML string representation of the dictionary.
         """
         lines = []
         for k, v in data.items():
