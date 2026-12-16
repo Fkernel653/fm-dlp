@@ -1,7 +1,5 @@
 from collections.abc import Generator
 
-from ...io import error, set_colors
-
 
 class Search:
     """
@@ -46,8 +44,6 @@ class Search:
         self.is_track = not album
         self.color = color
 
-        set_colors(color)
-
     def search(self) -> Generator[str, None, None] | str:
         """
         Perform search using the appropriate provider based on initialization flags.
@@ -84,6 +80,8 @@ class Search:
         else:
             from requests.exceptions import ReadTimeout
             from urllib3.exceptions import ReadTimeoutError
+
+            from ...io import error
 
             try:
                 yield from ytm_provider.search(
