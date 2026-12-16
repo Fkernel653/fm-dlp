@@ -226,26 +226,28 @@ fm-dlp download "URL" --use-config --cookies chrome
 <summary>Example Output</summary>
 
 ```text
-
 Starting: https://music.youtube.com/watch?v=DVDiOMoW0wU
+
 [youtube] Extracting URL: https://music.youtube.com/watch?v=DVDiOMoW0wU
 [youtube] DVDiOMoW0wU: Downloading webpage
+[youtube] DVDiOMoW0wU: Downloading tv samsung client config
+[youtube] DVDiOMoW0wU: Downloading player 1ba5f3ca-tcl
+[youtube] DVDiOMoW0wU: Downloading tv samsung player API JSON
 [youtube] DVDiOMoW0wU: Downloading visionos player API JSON
+[youtube] [jsc:deno] Solving JS challenges using deno
 [youtube] DVDiOMoW0wU: Downloading m3u8 information
-[info] DVDiOMoW0wU: Downloading 1 format(s): 251
-[info] There are no subtitles for the requested languages
-[info] Downloading video thumbnail 41 ...
-[info] Writing video thumbnail 41 to: /home/kernel/Music/A Dream.webp
-[download] Destination: /home/kernel/Music/A Dream.webm
-[download] 100% of    2.55MiB in 00:00:00 at 2.73MiB/s
-[ExtractAudio] Destination: /home/kernel/Music/A Dream.opus
-Deleting original file /home/kernel/Music/A Dream.webm (pass -k to keep)
-[Metadata] Adding metadata to "/home/kernel/Music/A Dream.opus"
-[ThumbnailsConvertor] Converting thumbnail "/home/kernel/Music/A Dream.webp" to png
-[EmbedThumbnail] mutagen: Adding thumbnail to "/home/kernel/Music/A Dream.opus"
+[info] DVDiOMoW0wU: Downloading 1 format(s): 616+251
+[hlsnative] Downloading m3u8 manifest
+[hlsnative] Total fragments: 25
+[download] Destination: /home/user/A Dream.f616.mp4
+[download] 100% of   10.71MiB in 00:00:01 at 7.88MiB/s
+[download] Destination: /home/user/A Dream.f251.webm
+[download] 100% of    2.55MiB in 00:00:00 at 11.55MiB/s
+[Merger] Merging formats into "/home/user/A Dream.webm"
+Deleting original file /home/user/A Dream.f616.mp4 (pass -k to keep)
+Deleting original file /home/user/A Dream.f251.webm (pass -k to keep)
 
 Success: https://music.youtube.com/watch?v=DVDiOMoW0wU
-
 ```
 
 </details>
