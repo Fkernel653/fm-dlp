@@ -2,7 +2,6 @@ from ....io import echo
 from ..config import DownloadConfig
 from ..params import DownloadParams
 from ..parser import URLParser
-from .sync_download import Sync
 
 
 class Download:
@@ -30,15 +29,11 @@ class Download:
     def __init__(self, params: DownloadParams):
         self.params = params
 
-        self.conf = DownloadConfig(params)
-        self.conf.save_config()
+        self.c = DownloadConfig(params)
+        self.c.save_config()
 
-        self.c = self.conf.apply_config()
-        self.j = self.c["jobs"]
-
-        self._url_list = URLParser(params.url, self.c["quiet"]).parse()
-
-        self._sync = Sync(self.params, self.c)
+        self.applied = self.c.apply_config()
+        self._url_list = URLParser(params.url, self.applied["quiet"]).parse()
 
     async def __aenter__(self):
         return self
@@ -49,11 +44,14 @@ class Download:
     async def __aiter__(self):
         import asyncio
 
-        s = asyncio.Semaphore(self.j)
+        from .sync_download import Sync
+
+        sem = asyncio.Semaphore(self.applied["jobs"])
+        sync = Sync(self.params, self.applied)
 
         async def run(url: str):
-            async with s:
-                return await self._sync.download_url(url)
+            async with sem:
+                return await sync.download_url(url)
 
         tasks = [asyncio.create_task(run(u)) for u in self._url_list]
         for task in asyncio.as_completed(tasks):
@@ -73,5 +71,5 @@ async def run_downloader(params: DownloadParams) -> None:
     async with Download(params) as dl:
         try:
             await dl.download_all()
-        except Exception as e:
-            print(e)
+        except Exception:
+            ...
