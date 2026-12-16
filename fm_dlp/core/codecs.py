@@ -12,10 +12,6 @@ AUDIO_CODECS = ("mp3", "aac", "flac", "m4a", "opus", "vorbis", "wav", "alac")
 VIDEO_CONTAINERS = ("mp4", "mov", "mkv", "webm", "avi", "flv")
 """Tuple of supported video containers."""
 
-#: Combined tuple of all supported codecs and containers.
-ALL_CODECS = AUDIO_CODECS + VIDEO_CONTAINERS
-"""Concatenation of :data:`AUDIO_CODECS` and :data:`VIDEO_CONTAINERS`."""
-
 #: Mapping of "video container -> default audio codec".
 VIDEO_CONTAINER_AUDIO_MAP = {
     "mp4": "m4a",
