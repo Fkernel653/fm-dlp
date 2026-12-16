@@ -141,6 +141,7 @@ fm-dlp download <urls> [OPTIONS]
 | `-Q`, `--quality`         | `None`          | Video quality preset: best, worst, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p, or custom height (e.g., 720).                                                                                                |
 | `-j`, `--jobs`            | `5`             | Maximum number of concurrent downloads. Increase for faster batch downloads.                                                                                                                                       |
 | `-q`, `--quiet`           | `False`         | Suppress yt-dlp output messages. Errors will still be shown.                                                                                                                                                       |
+| `--no-warnings`           | `False`         | Suppress yt-dlp warnings. Errors will still be shown.                                                                                                                                                              |
 | `--no-metadata`           | `False`         | Disable embedding metadata (title, artist, album) and thumbnail into audio files.                                                                                                                                  |
 | `-k`, `--keep`            | `False`         | Keep the original downloaded file after conversion/post-processing. Useful when you want to retain both the original and converted versions.                                                                       |
 | `-s`, `--save`            | `False`         | Saving settings (except URL)                                                                                                                                                                                       |
@@ -192,12 +193,6 @@ fm-dlp search "Somewhere in the Distance, Somewhere Toward the Mountains" --albu
 
 # Search for videos on YouTube
 fm-dlp search "Andrey Kurpatov" --yt-video
-
-# Get raw data for scripting
-fm-dlp search "Aurenth" --raw
-
-# Get only URLs for batch processing
-fm-dlp search "Sewerslvt" --only-url > urls.txt
 ```
 
 </details>
@@ -225,9 +220,6 @@ fm-dlp download urls.txt --jobs 3 --quiet
 
 # Use saved config and cookies from browser
 fm-dlp download "URL" --use-config --cookies chrome
-
-# Download video-only and keep original file
-fm-dlp download "URL" --only-video --keep
 ```
 
 <details>
