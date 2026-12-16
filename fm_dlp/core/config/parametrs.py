@@ -6,7 +6,8 @@ from .manager import ConfigManager
 
 class ParametersManager:
     """
-    Manage download parameters stored in the configuration file.
+    Manage download parameters stored in the [parameters] section
+    of the configuration file.
 
     Attributes:
         quiet (bool): Suppress console output if True.
@@ -21,12 +22,14 @@ class ParametersManager:
 
     def set_parameters(self, params: DownloadParams) -> bool:
         """
-        Write download parameters to the configuration file.
+        Write download parameters to the [parameters] table,
+        preserving an existing 'path' entry if present.
         """
         from ..io import echo, echo_error, success
 
         try:
             config = self.config_manager.load_config()
+            existing = config.get(self.param_key, {})
 
             download_params: dict[str, Any] = {
                 "codec": params.codec,
@@ -35,6 +38,7 @@ class ParametersManager:
                 "quality": params.quality,
                 "jobs": params.jobs,
                 "quiet": params.quiet,
+                "warnings": params.warnings,
                 "metadata": params.metadata,
                 "keep": params.keep,
                 "only_video": params.only_video,
@@ -52,6 +56,9 @@ class ParametersManager:
 
             if params.remote:
                 download_params["remote"] = params.remote
+
+            if "path" in existing:
+                download_params["path"] = existing["path"]
 
             config[self.param_key] = download_params
 
@@ -71,9 +78,7 @@ class ParametersManager:
             return False
 
     def get_parameters(self) -> dict[str, Any]:
-        """
-        Retrieve download parameters from the configuration file.
-        """
+        """Retrieve download parameters from the [parameters] table."""
         if not self.config_manager.config_file.exists():
             return {}
 

@@ -46,7 +46,7 @@ class ConfigManager:
             c = config_file
             if not c.endswith(".toml"):
                 if not self.quiet:
-                    echo_error("Config file is corrupted. Creating new one...", False)
+                    echo_error("Config file is corrupted.", False)
                 c = CONFIG_FILE
             else:
                 c = Path(c).expanduser()
@@ -63,7 +63,7 @@ class ConfigManager:
             return tomllib.loads(content)
         except (tomllib.TOMLDecodeError, OSError):
             if not self.quiet:
-                echo_error("Config file is corrupted. Creating new one...", False)
+                echo_error("Config file is corrupted.", False)
             return {}
 
     def update_config(self, data: dict[str, Any]) -> bool:
@@ -100,6 +100,8 @@ class TOMLSerializer:
 
     @classmethod
     def _value_to_str(cls, value: Any) -> str:
+        if value is None:
+            return '""'
         if isinstance(value, str):
             return f'"{value}"'
         elif isinstance(value, bool):
