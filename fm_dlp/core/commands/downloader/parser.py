@@ -1,7 +1,5 @@
 from pathlib import Path
 
-from ...io import echo, echo_error, info
-
 _ERRORS = (
     (
         UnicodeDecodeError,
@@ -37,6 +35,8 @@ class URLParser:
         return self._split(self.urls)
 
     def _parse_url_file(self, file_path: Path) -> list[str]:
+        from ...io import echo, echo_error, info
+
         try:
             content = file_path.read_text(encoding="utf-8")
         except (

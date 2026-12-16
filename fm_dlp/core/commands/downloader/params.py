@@ -13,7 +13,8 @@ class DownloadParams:
 
     Attributes:
         url: Target YouTube/YouTube Music URL.
-        codec: Audio format (mp3, m4a, flac, wav, opus, etc.).
+        codec: Audio format (mp3, aac, flac, m4a, flac, opus, vorbis, wav, alac).
+        container: Video format (mp4, mov, mkv, webm, avi, flv).
         kbps: Audio bitrate in kbps.
         quality: Video quality preset (e.g., '1080p', '720p', 'best').
         jobs: Number of concurrent download workers.
@@ -38,6 +39,7 @@ class DownloadParams:
 
     url: str
     codec: str
+    container: str
     kbps: int
     quality: str
     jobs: int

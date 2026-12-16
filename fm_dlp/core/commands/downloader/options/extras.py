@@ -1,9 +1,4 @@
-from pathlib import Path
 from typing import Any
-
-from fm_dlp.core.io import echo_error
-
-from ....codecs import VIDEO_CONTAINERS
 
 
 class Extras:
@@ -17,10 +12,14 @@ class Extras:
         if not cookies:
             return
 
+        from pathlib import Path
+
         cookie_path = Path(cookies)
         if cookie_path.is_file():
             opts["cookiefile"] = str(cookie_path)
         elif cookie_path.is_dir():
+            from ....io import echo_error
+
             echo_error(f"Path exists but is not a file: {cookie_path}")
         else:
             opts["cookiesfrombrowser"] = (cookies,)
@@ -35,6 +34,8 @@ class Extras:
         opts["writeautomaticsub"] = self.applied["auto_subs"]
 
         if self.applied["embed_subs"]:
+            from ....codecs import VIDEO_CONTAINERS
+
             codec_is_video = (
                 self.applied["codec"] in VIDEO_CONTAINERS or self.applied["only_video"]
             )

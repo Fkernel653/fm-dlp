@@ -1,8 +1,6 @@
 from pathlib import Path
 from typing import Any
 
-from ....config.params import ConfigParams
-from ....config.path import PathManager
 from ..params import DownloadParams
 from .extras import Extras
 from .media import Media
@@ -15,8 +13,6 @@ class OptionsBuilder:
         self.params = params
         self.applied = applied
 
-        self.codec = self.applied["codec"]
-
         self._media = Media(self.applied)
         self._extras = Extras(self.applied)
 
@@ -28,8 +24,9 @@ class OptionsBuilder:
         defaults, config-file overrides, and CLI values are already merged
         before this method is called.
         """
-        config_params = ConfigParams(True, self.params.color, self.params.config_file)
-        path = Path(PathManager(params=config_params).get_path())
+        from ....config.path import PathManager
+
+        path = Path(PathManager(True, self.params.config_file).get_path())
 
         quiet, jobs = self.applied["quiet"], self.applied["jobs"]
 
@@ -55,11 +52,7 @@ class OptionsBuilder:
             base_opts["color"] = "never"
 
         self._extras.add_cookies(base_opts)
-
-        if self.applied["only_video"]:
-            self._media.build_video_opts(base_opts)
-        else:
-            self._media.build_audio_opts(base_opts)
+        self._media.build_media_opts(base_opts)
 
         self._extras.add_subtitles(base_opts)
         self._merge_user_args(base_opts)

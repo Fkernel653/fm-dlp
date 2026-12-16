@@ -1,6 +1,4 @@
-from typing import Any
-
-from ....io import echo, set_colors
+from ....io import echo
 from ..config import DownloadConfig
 from ..params import DownloadParams
 from ..parser import URLParser
@@ -17,10 +15,6 @@ class Download:
     dependencies (yt-dlp).
 
     Key features:
-        - Supports both audio and video formats. For video and container
-          formats, a ProcessPoolExecutor is used (transcoding is CPU-bound),
-          while audio downloads use a ThreadPoolExecutor (tasks are mostly
-          I/O-bound).
         - Concurrency is throttled by the `jobs` parameter via an
           asyncio.Semaphore, preventing system overload.
         - Download results are exposed as an async iterator (`__aiter__`),
@@ -44,16 +38,12 @@ class Download:
 
         self._url_list = URLParser(params.url, self.c["quiet"]).parse()
 
-        set_colors(params.color)
-
-        self._executor = self.get_executor()
         self._sync = Sync(self.params, self.c)
 
     async def __aenter__(self):
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):
-        self._executor.shutdown(wait=True, cancel_futures=False)
         return False
 
     async def __aiter__(self):
@@ -69,16 +59,6 @@ class Download:
         for task in asyncio.as_completed(tasks):
             yield await task
 
-    def get_executor(self) -> Any:
-        from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-
-        from ....codecs import VIDEO_CONTAINERS
-
-        if self.c["only_video"] or self.c["codec"] in VIDEO_CONTAINERS:
-            return ProcessPoolExecutor(self.j)
-        else:
-            return ThreadPoolExecutor(self.j)
-
     async def download_all(self) -> None:
         """Download all URLs and echo results as they complete."""
         if not self._url_list:
@@ -93,5 +73,5 @@ async def run_downloader(params: DownloadParams) -> None:
     async with Download(params) as dl:
         try:
             await dl.download_all()
-        except Exception:
-            ...
+        except Exception as e:
+            print(e)

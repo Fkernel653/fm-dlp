@@ -1,10 +1,6 @@
 from typing import Any
 
-from ....codecs import (
-    AUDIO_CODECS,
-    VIDEO_CONTAINER_AUDIO_MAP,
-    VIDEO_CONTAINERS,
-)
+from ....codecs import AUDIO_CODECS, VIDEO_CONTAINERS
 
 
 class Media:
@@ -13,9 +9,12 @@ class Media:
     def __init__(self, applied: dict[str, Any]):
         self.applied = applied
         self.codec = applied["codec"]
+        self.container = applied["container"]
 
-    def _parse_quality(self) -> str:
+    def _parse_quality(self) -> str | None:
         q = self.applied["quality"]
+        if q is None:
+            return
 
         if q == "best":
             return "bestvideo"
@@ -25,27 +24,29 @@ class Media:
             return f"bestvideo[height<={q}]"
         elif q.endswith("p") and q[:-1].isdigit():
             return f"bestvideo[height<={q[:-1]}]"
+        return
 
-        return q
+    def _add_convertor(self, opts: dict[str, Any], fmt: str) -> None:
+        opts["postprocessors"].append(
+            {"key": "FFmpegVideoConvertor", "preferedformat": fmt}
+        )
 
-    def build_video_opts(self, opts: dict[str, Any]) -> None:
-        opts["format"] = self._parse_quality()
+    def build_media_opts(self, opts: dict[str, Any]) -> None:
+        quality = self._parse_quality()
+        is_audio = self.codec in AUDIO_CODECS
+        is_container = self.container in VIDEO_CONTAINERS
 
-        if self.codec in VIDEO_CONTAINERS:
-            opts["postprocessors"].append(
-                {
-                    "key": "FFmpegVideoConvertor",
-                    "preferedformat": self.codec,
-                }
-            )
+        if self.applied["only_video"]:
+            opts["format"] = quality
+            if is_container:
+                self._add_convertor(opts, self.container)
+        elif is_audio and not is_container:
+            self._build_only_audio(opts)
+        elif is_container:
+            opts["format"] = f"{quality}+bestaudio/best"
+            self._add_convertor(opts, self.container if not is_audio else self.codec)
 
-    def build_audio_opts(self, opts: dict[str, Any]) -> None:
-        if self.codec in AUDIO_CODECS:
-            self._build_audio_only_opts(opts)
-        elif self.codec in VIDEO_CONTAINERS:
-            self._build_video_with_audio_opts(opts)
-
-    def _build_audio_only_opts(self, opts: dict[str, Any]) -> None:
+    def _build_only_audio(self, opts: dict[str, Any]) -> None:
         opts["format"] = "bestaudio/best"
         opts["postprocessors"].append(
             {
@@ -54,25 +55,9 @@ class Media:
                 "preferredquality": str(self.applied["kbps"]),
             }
         )
-
         if self.applied["metadata"]:
             opts["postprocessors"].extend(
-                [
-                    {"key": "FFmpegMetadata"},
-                    {"key": "EmbedThumbnail"},
-                ]
+                [{"key": "FFmpegMetadata"}, {"key": "EmbedThumbnail"}]
             )
             opts["embedmetadata"] = True
             opts["writethumbnail"] = True
-
-    def _build_video_with_audio_opts(self, opts: dict[str, Any]) -> None:
-        audio_ext = VIDEO_CONTAINER_AUDIO_MAP[self.codec]
-
-        opts["format"] = f"{self._parse_quality()}+bestaudio[ext={audio_ext}]/best"
-
-        opts["postprocessors"].append(
-            {
-                "key": "FFmpegVideoConvertor",
-                "preferedformat": self.codec,
-            }
-        )

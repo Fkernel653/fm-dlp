@@ -1,10 +1,11 @@
 from typing import Any
 
-from ...config import ConfigParams, ParametersManager
+from ...config import ParametersManager
 from .params import DownloadParams
 
 _FIELDS = (
     "codec",
+    "container",
     "kbps",
     "quality",
     "jobs",
@@ -28,9 +29,7 @@ class DownloadConfig:
 
     def __init__(self, params: DownloadParams):
         self.params = params
-        self.params_manager = ParametersManager(
-            ConfigParams(True, params.color, params.config_file)
-        )
+        self.params_manager = ParametersManager(True, params.config_file)
 
     def apply_config(self) -> dict[str, Any]:
         """
