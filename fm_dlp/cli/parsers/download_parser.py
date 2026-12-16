@@ -1,7 +1,7 @@
 def create_download_parser(subparsers):
     import os
 
-    from fm_dlp.core.codecs import ALL_CODECS
+    from fm_dlp.core.codecs import AUDIO_CODECS, VIDEO_CONTAINERS
 
     download_parser = subparsers.add_parser(
         "download",
@@ -19,37 +19,41 @@ def create_download_parser(subparsers):
         "-c",
         "--codec",
         type=str,
-        choices=ALL_CODECS,
-        default="opus",
-        help="Audio codec or video container. Default depends on platform. For audio: mp3, aac, flac, m4a, opus, vorbis, wav, alac. For video: mp4, mov, mkv, webm, avi, flv. (default: opus)",
+        choices=AUDIO_CODECS,
+        help="Audio codec (mp3, aac, flac, m4a, opus, vorbis, wav, alac).",
+    )
+    add_arg(
+        "-cc",
+        "--container",
+        type=str,
+        choices=VIDEO_CONTAINERS,
+        help="Video container (mp4, mov, mkv, webm, avi, flv).",
     )
     add_arg(
         "-K",
         "--kbps",
         type=int,
         choices=range(64, 321, 64),
-        default=256,
-        help="Audio bitrate in kbps (64–320). Higher bitrate = better quality but larger file size. (default: 256)",
+        help="Audio bitrate in kbps (64–320). Higher bitrate = better quality but larger file size",
     )
     add_arg(
         "-Q",
         "--quality",
         type=str,
-        default="best",
-        help="Video quality preset: best, worst, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p, or custom height (e.g., 720). (default: best)",
+        help="Video quality preset: best, worst, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p, or custom height (e.g., 720).",
     )
 
-    cpu_count = os.cpu_count() or 1
-    default_jobs = min(5, cpu_count)
+    cpu = os.cpu_count() or 1
+    default_j = min(5, cpu)
 
     add_arg(
         "-j",
         "--jobs",
         type=int,
-        choices=range(1, cpu_count + 1),
-        default=default_jobs,
-        metavar=f"1-{cpu_count}" if cpu_count > 1 else "1",
-        help=f"Maximum number of concurrent downloads. Increase for faster batch downloads. (default: {default_jobs})",
+        choices=range(1, cpu + 1),
+        default=default_j,
+        metavar=f"1-{cpu}" if cpu > 1 else "1",
+        help=f"Maximum number of concurrent downloads. Increase for faster batch downloads. Default: {default_j}",
     )
     add_arg(
         "-q",
@@ -86,7 +90,7 @@ def create_download_parser(subparsers):
         "--ffmpeg-path",
         type=str,
         metavar="PATH",
-        help="Path to ffmpeg binary or directory containing ffmpeg/ffprobe. "
+        help="Path to ffmpeg binary or directory containing ffmpeg."
         "Passed to yt-dlp as ffmpeg_location. If omitted, yt-dlp searches PATH.",
     )
     add_arg(

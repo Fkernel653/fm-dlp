@@ -47,15 +47,18 @@ def main():
 
         if args.command == "config":
             """Persist the download directory to the config file."""
-            from fm_dlp.core.config import ConfigParams, PathManager
+            from fm_dlp.core.config import PathManager
+            from fm_dlp.core.io import set_colors
 
-            PathManager(ConfigParams(args.quiet, color, args.config_file)).set_path(
-                args.path
-            )
+            set_colors(color)
+
+            PathManager(args.quiet, args.config_file).set_path(args.path)
 
         elif args.command == "search":
             """Search YouTube/YTMusic and echo each formatted result."""
-            from fm_dlp.core import Search, echo
+            from fm_dlp.core import Search, echo, set_colors
+
+            set_colors(color)
 
             for result in Search(
                 args.query,
@@ -71,22 +74,20 @@ def main():
         elif args.command == "download":
             """Resolve path, validate request, then run the async downloader."""
             from fm_dlp.core import (
-                ConfigParams,
                 DownloadParams,
                 PathManager,
+                echo_error,
                 run_downloader,
+                set_colors,
             )
 
-            path = (
-                args.path
-                or PathManager(
-                    ConfigParams(args.quiet, color, args.config_file)
-                ).get_path()
-            )
+            set_colors(color)
+
+            path = args.path or PathManager(args.quiet, args.config_file).get_path()
 
             from .validate_download import validate_ffmpeg
 
-            validate_ffmpeg(args.ffmpeg_path, color)
+            validate_ffmpeg(args.ffmpeg_path, echo_error)
 
             import asyncio
 
@@ -95,6 +96,7 @@ def main():
                     DownloadParams(
                         url=args.url,
                         codec=args.codec,
+                        container=args.container,
                         kbps=args.kbps,
                         quality=args.quality,
                         jobs=args.jobs,
