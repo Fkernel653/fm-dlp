@@ -20,14 +20,14 @@ def create_download_parser(subparsers):
         "--codec",
         type=str,
         choices=AUDIO_CODECS,
-        help="Audio codec (mp3, aac, flac, m4a, opus, vorbis, wav, alac).",
+        help="Audio codec.",
     )
     add_arg(
         "-cc",
         "--container",
         type=str,
         choices=VIDEO_CONTAINERS,
-        help="Video container (mp4, mov, mkv, webm, avi, flv).",
+        help="Video container.",
     )
     add_arg(
         "-K",
