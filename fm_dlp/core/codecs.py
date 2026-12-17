@@ -4,15 +4,12 @@ This module defines the allowed audio codecs, video containers, and the
 default audio codec mapping for each video container.
 """
 
-#: Tuple of supported audio codecs.
 AUDIO_CODECS = ("mp3", "aac", "flac", "m4a", "opus", "vorbis", "wav", "alac")
 """Tuple of supported audio codecs."""
 
-#: Tuple of supported video containers (wrapper formats).
 VIDEO_CONTAINERS = ("mp4", "mov", "mkv", "webm", "avi", "flv")
 """Tuple of supported video containers."""
 
-#: Mapping of "video container -> default audio codec".
 VIDEO_CONTAINER_AUDIO_MAP = {
     "mp4": "m4a",
     "mov": "m4a",
