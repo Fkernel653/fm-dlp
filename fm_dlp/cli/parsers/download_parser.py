@@ -33,8 +33,8 @@ def create_download_parser(subparsers):
         "-K",
         "--kbps",
         type=int,
-        choices=range(64, 321, 64),
-        help="Audio bitrate in kbps (64–320). Higher bitrate = better quality but larger file size",
+        choices=(64, 128, 192, 256, 320),
+        help="Audio bitrate in kbps. Higher bitrate = better quality but larger file size",
     )
     add_arg(
         "-Q",
