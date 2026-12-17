@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Any
 
-from ..io import echo_error
+from ..io import echo, warning
 
 
 def get_config_dir(dir_name: str = "fm-dlp") -> Path:
@@ -31,22 +31,26 @@ class ConfigManager:
     Manage application configuration stored in a TOML file.
 
     Attributes:
-        quiet (bool): Suppress console output if True.
+        warnings (bool): Show warning output if True.
         config_file (Path): Resolved path to the TOML config file. Falls back
             to the platform-specific default when ``config_file`` is missing
             or not a ``.toml`` file.
     """
 
-    def __init__(self, quiet: bool = False, config_file: str | None = None):
-        self.quiet = quiet
+    def __init__(self, warnings: bool = True, config_file: str | None = None):
+        self.warnings = warnings
+        c = config_file
 
-        if config_file is None:
+        if c is None:
             self.config_file = CONFIG_FILE
         else:
-            c = config_file
             if not c.endswith(".toml"):
-                if not self.quiet:
-                    echo_error("Config file is corrupted.", False)
+                if self.warnings:
+                    echo(
+                        warning(
+                            f"Config file '{c}' is not a .toml file. Using default."
+                        )
+                    )
                 c = CONFIG_FILE
             else:
                 c = Path(c).expanduser()
@@ -62,8 +66,8 @@ class ConfigManager:
             content = self.config_file.read_text("utf-8")
             return tomllib.loads(content)
         except (tomllib.TOMLDecodeError, OSError):
-            if not self.quiet:
-                echo_error("Config file is corrupted.", False)
+            if self.warnings:
+                echo(warning("Config file is corrupted."))
             return {}
 
     def update_config(self, data: dict[str, Any]) -> bool:

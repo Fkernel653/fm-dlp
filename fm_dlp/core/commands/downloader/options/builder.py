@@ -26,26 +26,41 @@ class OptionsBuilder:
         """
         from ....config.path import PathManager
 
-        path = Path(PathManager(True, self.params.config_file).get_path())
+        download_path = Path(
+            self.params.path
+            or PathManager(
+                True, self.params.warnings, self.params.config_file
+            ).get_path()
+        )
 
-        quiet, jobs = self.applied["quiet"], self.applied["jobs"]
+        q, j, r, ffp = (
+            self.applied["quiet"],
+            self.applied["jobs"],
+            self.applied["remote"],
+            self.applied["ffmpeg_path"],
+        )
+
+        w, o = (
+            q or not self.applied["warnings"],
+            str(download_path / "%(title)s.%(ext)s"),
+        )
 
         base_opts: dict[str, Any] = {
-            "quiet": quiet,
-            "no_warnings": quiet or not self.applied["warnings"],
-            "outtmpl": str(path / "%(title)s.%(ext)s"),
-            "concurrent_downloads": jobs,
-            "concurrent_fragment_downloads": jobs,
+            "quiet": q,
+            "no_warnings": w,
+            "outtmpl": o,
+            "concurrent_downloads": j,
+            "concurrent_fragment_downloads": j,
             "extractor_retries": 3,
             "postprocessors": [],
             "keepvideo": self.applied["keep"],
         }
 
-        if self.applied["ffmpeg_path"]:
-            base_opts["ffmpeg_location"] = self.applied["ffmpeg_path"]
+        if ffp:
+            base_opts["ffmpeg_location"] = ffp
 
-        if self.applied["remote"]:
-            remote = "ejs:npm" if self.applied["remote"] == "npm" else "ejs:github"
+        if r:
+            remote = "ejs:npm" if r == "npm" else "ejs:github"
             base_opts["remote"] = [remote]
 
         if not self.params.color:
@@ -60,17 +75,17 @@ class OptionsBuilder:
         return base_opts
 
     def _merge_user_args(self, opts: dict[str, Any]) -> None:
-        user_args = self.applied["ytdlp_args"]
-        if not user_args:
+        args = self.applied["ytdlp_args"]
+        if not args:
             return
 
-        for key, value in user_args.items():
-            if key == "postprocessors":
-                existing = opts.get("postprocessors", [])
-                if isinstance(value, list):
-                    existing.extend(value)
+        for k, v in args.items():
+            if k == "postprocessors":
+                existing = opts.get(k, [])
+                if isinstance(v, list):
+                    existing.extend(v)
                 else:
-                    existing.append(value)
-                opts["postprocessors"] = existing
+                    existing.append(v)
+                opts[k] = existing
             else:
-                opts[key] = value
+                opts[k] = v

@@ -1,3 +1,5 @@
+"""Core package for fm-dlp."""
+
 from .commands.downloader import Download, DownloadParams, run_downloader
 from .commands.search import Search
 from .config import PathManager

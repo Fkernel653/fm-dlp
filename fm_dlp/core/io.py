@@ -38,6 +38,13 @@ def styled(text: str, color: str) -> str:
     return text
 
 
+def info(text: str, prefix: str = "Info: ") -> str:
+    """Format text as an informational message with bold cyan coloring."""
+    if colors_enabled:
+        return BOLD_CYAN + prefix + RESET + text
+    return prefix + text
+
+
 def success(text: str, prefix: str = "Success: ") -> str:
     """Format text as a success message with bold green coloring."""
     if colors_enabled:
@@ -45,15 +52,15 @@ def success(text: str, prefix: str = "Success: ") -> str:
     return prefix + text
 
 
+def warning(text: str, prefix: str = "Warning: ") -> str:
+    """Format text as a warning message with bold yellow coloring."""
+    if colors_enabled:
+        return BOLD_YELLOW + prefix + RESET + text
+    return prefix + text
+
+
 def error(text: str, prefix: str = "Error: ") -> str:
     """Format text as an error message with bold red coloring."""
     if colors_enabled:
         return BOLD_RED + prefix + RESET + text
-    return prefix + text
-
-
-def info(text: str, prefix: str = "Info: ") -> str:
-    """Format text as an informational message with bold cyan coloring."""
-    if colors_enabled:
-        return BOLD_CYAN + prefix + RESET + text
     return prefix + text

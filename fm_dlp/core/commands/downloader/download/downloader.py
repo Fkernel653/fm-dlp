@@ -1,4 +1,3 @@
-from ....io import echo
 from ..config import DownloadConfig
 from ..params import DownloadParams
 from ..parser import URLParser
@@ -14,9 +13,9 @@ class Download:
     dependencies (yt-dlp).
 
     Key features:
-        - Concurrency is throttled by the `jobs` parameter via an
+        - Concurrency is throttled by the 'jobs' parameter via an
           asyncio.Semaphore, preventing system overload.
-        - Download results are exposed as an async iterator (`__aiter__`),
+        - Download results are exposed as an async iterator (__aiter__),
           allowing results to be consumed as they complete.
         - Can be used as an async context manager: on exit, the executor
           pool is gracefully shut down.
@@ -63,6 +62,8 @@ class Download:
             return
         async for result in self:
             if result is not None:
+                from ....io import echo
+
                 echo(result)
 
 

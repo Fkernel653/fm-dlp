@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from ..io import echo, echo_error, success
+from ..io import echo, echo_error, success, warning
 from .manager import ConfigManager
 
 
@@ -10,15 +10,22 @@ class PathManager:
     of the configuration file.
 
     Attributes:
-        quiet (bool): Suppress console output if True.
+        quiet (bool): Suppress regular output (success/info) if True.
+        warnings (bool): Show warning output if True.
         config_manager (ConfigManager): Underlying config manager.
         param_key (str): Config key for the parameters section.
         path_key (str): Config key for the download path.
     """
 
-    def __init__(self, quiet: bool = False, config_file: str | None = None):
+    def __init__(
+        self,
+        quiet: bool = False,
+        warnings: bool = True,
+        config_file: str | None = None,
+    ):
         self.quiet = quiet
-        self.config_manager = ConfigManager(quiet=quiet, config_file=config_file)
+        self.warnings = warnings
+        self.config_manager = ConfigManager(warnings=warnings, config_file=config_file)
         self.param_key = "parameters"
         self.path_key = "path"
 
@@ -48,9 +55,11 @@ class PathManager:
     def get_path(self) -> str:
         """Retrieve the download path from the [parameters] table."""
         if not self.config_manager.config_file.exists():
-            if not self.quiet:
-                echo_error(
-                    "Failed to find configuration file. Home directory is used!", False
+            if self.warnings:
+                echo(
+                    warning(
+                        "Failed to find configuration file. Home directory is used!"
+                    )
                 )
             return str(Path.home())
 
@@ -59,10 +68,8 @@ class PathManager:
         download_path = params.get(self.path_key)
 
         if not download_path or not Path(str(download_path)).is_dir():
-            if not self.quiet:
-                echo_error(
-                    "Failed to find download path. Home directory is used!", False
-                )
+            if self.warnings:
+                echo(warning("Failed to find download path. Home directory is used!"))
             return str(Path.home())
 
         return str(download_path)
