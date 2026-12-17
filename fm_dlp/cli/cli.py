@@ -72,7 +72,7 @@ def main():
                 echo(result)
 
         elif args.command == "download":
-            """Resolve path, validate request, then run the async downloader."""
+            """Resolve path, then run the async downloader."""
             from fm_dlp.core import (
                 DownloadParams,
                 PathManager,
@@ -85,9 +85,12 @@ def main():
 
             path = args.path or PathManager(args.quiet, args.config_file).get_path()
 
-            from .validate_download import validate_ffmpeg
+            import shutil
 
-            validate_ffmpeg(args.ffmpeg_path, echo_error)
+            if not (args.ffmpeg_path or shutil.which("ffmpeg")):
+                echo_error(
+                    "FFmpeg is not installed or not found in system PATH!\nInstall FFmpeg and ensure it's accessible from the command line or specify the path manually via ffmpeg_path."
+                )
 
             import asyncio
 
