@@ -1,6 +1,7 @@
 from ..config import DownloadConfig
 from ..params import DownloadParams
 from ..parser import URLParser
+from .sync_download import Sync
 
 
 class Download:
@@ -32,7 +33,17 @@ class Download:
         self.c.save_config()
 
         self.applied = self.c.apply_config()
-        self._url_list = URLParser(params.url, self.applied["quiet"]).parse()
+        self._sync = Sync(self.params, self.applied)
+
+        urls = URLParser(params.url, self.applied["quiet"]).parse()
+        self._url_list = self._expand(urls) if self.applied["playlist"] else urls
+
+    def _expand(self, urls: list[str]) -> list[str]:
+        """Expand playlist URLs into individual video URLs."""
+        out: list[str] = []
+        for url in urls:
+            out.extend(self._sync.extract_urls(url))
+        return out
 
     async def __aenter__(self):
         return self
@@ -43,14 +54,11 @@ class Download:
     async def __aiter__(self):
         import asyncio
 
-        from .sync_download import Sync
-
         sem = asyncio.Semaphore(self.applied["jobs"])
-        sync = Sync(self.params, self.applied)
 
         async def run(url: str):
             async with sem:
-                return await sync.download_url(url)
+                return await self._sync.download_url(url)
 
         tasks = [asyncio.create_task(run(u)) for u in self._url_list]
         for task in asyncio.as_completed(tasks):

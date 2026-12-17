@@ -113,6 +113,12 @@ def create_download_parser(subparsers):
         help="Download a video file without audio track (video-only). Useful for editing, re-encoding, or when audio is not needed.",
     )
     add_arg(
+        "-P",
+        "--playlist",
+        action="store_true",
+        help="Expand playlist URLs into individual videos before downloading.\nDisable for faster startup when URLs are single videos.",
+    )
+    add_arg(
         "--cookies",
         metavar="BROWSER or PATH",
         help="Path to cookies file (e.g., 'cookies.txt') for authenticated downloads, or browser name ('brave', 'chrome', 'chromium', 'edge', 'opera', 'vivaldi', 'whale', 'firefox', 'safari') to extract cookies from browser.",

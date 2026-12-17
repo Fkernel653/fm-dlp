@@ -39,9 +39,42 @@ class Sync:
             self._YoutubeDL = YoutubeDL
         return self._YoutubeDL
 
+    def extract_urls(self, url: str) -> list[str]:
+        """
+        Extract individual video URLs from a playlist URL.
+
+        Returns a list of URLs. If the input is a single video (not a playlist),
+        returns a list containing the original URL.
+        """
+        opts = {
+            "quiet": True,
+            "no_warnings": True,
+            "extract_flat": "in_playlist",
+            "skip_download": True,
+        }
+        with self._get_ytdlp()(opts) as ydl:
+            info = ydl.extract_info(url, download=False)
+
+        if not info:
+            return [url]
+
+        entries = info.get("entries")
+        if not entries:
+            return [url]
+
+        urls: list[str] = []
+        for entry in entries:
+            if not entry:
+                continue
+            if u := entry.get("url"):
+                urls.append(u)
+            elif entry.get("id"):
+                urls.append(f"https://www.youtube.com/watch?v={entry['id']}")
+
+        return urls or [url]
+
     def sync_download(self, url: str) -> None:
         options = OptionsBuilder(self.params, self.applied).build()
 
-        YoutubeDL = self._get_ytdlp()
-        with YoutubeDL(options) as ydl:
+        with self._get_ytdlp()(options) as ydl:
             ydl.download([url])

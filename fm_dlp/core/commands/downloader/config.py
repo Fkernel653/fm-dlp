@@ -15,6 +15,7 @@ _FIELDS = (
     "keep",
     "ffmpeg_path",
     "only_video",
+    "playlist",
     "cookies",
     "remote",
     "subtitles",

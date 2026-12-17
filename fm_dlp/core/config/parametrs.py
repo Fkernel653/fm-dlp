@@ -48,6 +48,7 @@ class ParametersManager:
                 "metadata": params.metadata,
                 "keep": params.keep,
                 "only_video": params.only_video,
+                "playlist": params.playlist,
                 "subtitles": params.subtitles,
                 "subtitle_langs": params.subtitle_langs,
                 "embed_subs": params.embed_subs,

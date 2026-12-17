@@ -113,6 +113,7 @@ def main():
                         ffmpeg_path=args.ffmpeg_path,
                         config_file=args.config_file,
                         only_video=args.only_video,
+                        playlist=args.playlist,
                         cookies=args.cookies,
                         remote=args.remote,
                         subtitles=args.subtitles,

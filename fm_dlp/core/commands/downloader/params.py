@@ -28,6 +28,7 @@ class DownloadParams:
         ffmpeg_path: The way binary file FFmpeg
         config_file: Custom path to the TOML config file. If None, the platform-specific default is used.
         only_video: Download video only (skip audio extraction) if True.
+        playlist: Expand playlist URLs into individual video URLs if True.
         cookies: Path to Netscape-format cookies file (optional).
         remote: Remote destination path for uploads (optional).
         color: Enable colored console output if True.
@@ -54,6 +55,7 @@ class DownloadParams:
     ffmpeg_path: str | None
     config_file: str | None
     only_video: bool
+    playlist: bool
     cookies: str | None
     remote: str | None
     subtitles: bool

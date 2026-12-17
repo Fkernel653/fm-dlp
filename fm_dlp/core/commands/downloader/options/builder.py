@@ -45,7 +45,7 @@ class OptionsBuilder:
             str(download_path / "%(title)s.%(ext)s"),
         )
 
-        base_opts: dict[str, Any] = {
+        base_opts = {
             "quiet": q,
             "no_warnings": w,
             "outtmpl": o,
