@@ -17,21 +17,11 @@ class OptionsBuilder:
         self._extras = Extras(self.applied)
 
     def build(self) -> dict[str, Any]:
-        """
-        Build a complete yt-dlp options dictionary for the download.
-
-        Reads all settings from the resolved config (DownloadConfig), so
-        defaults, config-file overrides, and CLI values are already merged
-        before this method is called.
-        """
+        """Build a complete yt-dlp options dictionary for the download."""
         from ....config.path import PathManager
 
-        download_path = Path(
-            self.params.path
-            or PathManager(
-                True, self.params.warnings, self.params.config_file
-            ).get_path()
-        )
+        pm = PathManager(True, self.params.warnings, self.params.config_file)
+        download_path = Path(self.params.path or pm.get_path())
 
         q, j, r, ffp = (
             self.applied["quiet"],
@@ -60,8 +50,8 @@ class OptionsBuilder:
             base_opts["ffmpeg_location"] = ffp
 
         if r:
-            remote = "ejs:npm" if r == "npm" else "ejs:github"
-            base_opts["remote"] = [remote]
+            rem = "ejs:npm" if r == "npm" else "ejs:github"
+            base_opts["remote"] = [rem]
 
         if not self.params.color:
             base_opts["color"] = "never"
@@ -70,22 +60,6 @@ class OptionsBuilder:
         self._media.build_media_opts(base_opts)
 
         self._extras.add_subtitles(base_opts)
-        self._merge_user_args(base_opts)
+        self._extras.merge_user_args(base_opts)
 
         return base_opts
-
-    def _merge_user_args(self, opts: dict[str, Any]) -> None:
-        args = self.applied["ytdlp_args"]
-        if not args:
-            return
-
-        for k, v in args.items():
-            if k == "postprocessors":
-                existing = opts.get(k, [])
-                if isinstance(v, list):
-                    existing.extend(v)
-                else:
-                    existing.append(v)
-                opts[k] = existing
-            else:
-                opts[k] = v

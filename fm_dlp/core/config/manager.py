@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Any
 
-from ..io import echo, warning
+from ..io import warning
 
 
 def get_config_dir(dir_name: str = "fm-dlp") -> Path:
@@ -24,6 +24,8 @@ def get_config_dir(dir_name: str = "fm-dlp") -> Path:
 
 
 CONFIG_FILE = get_config_dir() / "config.toml"
+PARAM_KEY = "parameters"
+PATH_KEY = "path"
 
 
 class ConfigManager:
@@ -33,8 +35,8 @@ class ConfigManager:
     Attributes:
         warnings (bool): Show warning output if True.
         config_file (Path): Resolved path to the TOML config file. Falls back
-            to the platform-specific default when ``config_file`` is missing
-            or not a ``.toml`` file.
+            to the platform-specific default when `config_file` is missing
+            or not a `.toml` file.
     """
 
     def __init__(self, warnings: bool = True, config_file: str | None = None):
@@ -45,12 +47,10 @@ class ConfigManager:
             self.config_file = CONFIG_FILE
         else:
             if not c.endswith(".toml"):
-                if self.warnings:
-                    echo(
-                        warning(
-                            f"Config file '{c}' is not a .toml file. Using default."
-                        )
-                    )
+                warning(
+                    f"Config file '{c}' is not a .toml file. Using default.",
+                    self.warnings,
+                )
                 c = CONFIG_FILE
             else:
                 c = Path(c).expanduser()
@@ -66,12 +66,11 @@ class ConfigManager:
             content = self.config_file.read_text("utf-8")
             return tomllib.loads(content)
         except (tomllib.TOMLDecodeError, OSError):
-            if self.warnings:
-                echo(warning("Config file is corrupted."))
+            warning("Config file is corrupted.", self.warnings)
             return {}
 
     def update_config(self, data: dict[str, Any]) -> bool:
-        """Write ``data`` to the config file. Returns True on success."""
+        """Write `data` to the config file. Returns True on success."""
         try:
             self.config_file.parent.mkdir(parents=True, exist_ok=True)
             toml_content = TOMLSerializer.dumps(data)
@@ -82,15 +81,11 @@ class ConfigManager:
 
 
 class TOMLSerializer:
-    """
-    Serializes Python dictionaries to TOML format.
-    """
+    """Serializes Python dictionaries to TOML format."""
 
     @classmethod
     def dumps(cls, data: dict[str, Any]) -> str:
-        """
-        Serialize a dictionary to a TOML string.
-        """
+        """Serialize a dictionary to a TOML string."""
         lines = []
         for k, v in data.items():
             if isinstance(v, dict):

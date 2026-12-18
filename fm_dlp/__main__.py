@@ -1,3 +1,3 @@
-from fm_dlp.cli.cli import main
+from fm_dlp.cli import main
 
 main()

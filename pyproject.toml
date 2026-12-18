@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "fm-dlp"
-version = "4.9.9.3.6"
+version = "4.9.9.3.7"
 description = "CLI tool for searching YouTube/YTMusic and downloading audio/video from 1000+ sites"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -69,7 +69,7 @@ Repository = "https://codeberg.org/Fkernel653/fm-dlp.git"
 Documentation = "https://codeberg.org/Fkernel653/fm-dlp#readme"
 
 [project.scripts]
-fm-dlp = "fm_dlp.cli.cli:main"
+fm-dlp = "fm_dlp.cli:main"
 
 [tool.uv.build-backend]
 module-root = ""

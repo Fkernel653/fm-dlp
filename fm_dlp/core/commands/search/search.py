@@ -3,27 +3,19 @@ from collections.abc import Generator
 
 class Search:
     """
-    Handles searching across YouTube and YouTube Music with unified interface.
+    Unified search facade over YouTube and YouTube Music providers.
 
-    This class acts as a facade that delegates to the appropriate provider
-    (YouTubeProvider or YouTubeMusicProvider) based on the `yt_video` flag.
-    It also handles error handling, color configuration, and result formatting.
-
-    Features:
-    - Search for videos, tracks, albums, or playlists
-    - Support for raw output (Python dicts) or formatted strings
-    - URL-only output for piping to downloaders
-    - Graceful error handling with timeout detection
-    - Color-coded output for better readability
+    Delegates to YouTubeProvider or YouTubeMusicProvider based on `yt_video`.
+    Handles errors, colors, and result formatting.
 
     Args:
-        query (str): The search query string.
-        limit (int): Maximum number of results to return.
-        yt_video (bool): If True, search YouTube videos; if False, search YouTube Music.
-        album (bool): If True, search for albums/playlists; if False, search for tracks.
-        raw (bool): If True, output raw Python dictionaries instead of formatted strings.
-        only_url (bool): If True, output only URLs without any formatting.
-        color (bool): If True, enable ANSI color codes in output.
+        query (str): Search query.
+        limit (int): Max results.
+        yt_video (bool): Search YouTube if True, YouTube Music otherwise.
+        album (bool): Search albums/playlists if True, tracks otherwise.
+        raw (bool): Emit raw dicts instead of formatted strings.
+        only_url (bool): Emit URLs only.
+        color (bool): Enable ANSI colors.
     """
 
     def __init__(
@@ -45,30 +37,13 @@ class Search:
         self.color = color
 
     def search(self) -> Generator[str, None, None] | str:
-        """
-        Perform search using the appropriate provider based on initialization flags.
-
-        Delegates to:
-        - YouTubeProvider if `yt_video` is True (searches YouTube videos/playlists)
-        - YouTubeMusicProvider if `yt_video` is False (searches YouTube Music tracks/albums)
-
-        Handles provider-specific exceptions:
-        - For YouTube Music: catches timeout errors (ReadTimeout, ReadTimeoutError, TimeoutError)
-          and returns a formatted timeout message
-        - For YouTube: catches all exceptions and returns an empty string (silent failure)
-
-        Returns:
-            Generator[str, None, None] | str: A generator yielding search results,
-                or an empty string if an error occurs with YouTube provider.
-        """
-        from .providers import YouTubeMusicProvider, YouTubeProvider
-
-        yt_provider = YouTubeProvider(self.color)
-        ytm_provider = YouTubeMusicProvider(self.color)
-
+        """Run search via the selected provider, handling errors gracefully."""
         if self.yt_video:
             try:
-                yield from yt_provider.search(
+                from .providers.youtube import YouTubeProvider
+
+                yt = YouTubeProvider(self.color)
+                yield from yt.search(
                     self.query,
                     self.limit,
                     self.is_track,
@@ -78,24 +53,18 @@ class Search:
             except Exception:
                 return
         else:
-            from requests.exceptions import ReadTimeout
-            from urllib3.exceptions import ReadTimeoutError
-
-            from ...io import error
-
             try:
-                yield from ytm_provider.search(
+                from .providers.ytmusic import YouTubeMusicProvider
+
+                ytm = YouTubeMusicProvider(self.color)
+                yield from ytm.search(
                     self.query,
                     self.limit,
                     self.is_track,
                     self.raw,
                     self.only_url,
                 )
-            except (
-                ReadTimeoutError,
-                ReadTimeout,
-                TimeoutError,
-            ):
-                yield error("Connection timeout")
             except Exception as e:
-                yield error(str(e))
+                from ...io import error
+
+                yield error(str(e), False)

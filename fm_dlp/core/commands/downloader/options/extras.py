@@ -8,23 +8,25 @@ class Extras:
         self.applied = applied
 
     def add_cookies(self, opts: dict[str, Any]) -> None:
-        cookies = self.applied["cookies"]
-        if not cookies:
+        """Configure cookie file, browser cookies, or warn on invalid path."""
+        c = self.applied["cookies"]
+        if not c:
             return
 
         from pathlib import Path
 
-        cookie_path = Path(cookies)
-        if cookie_path.is_file():
-            opts["cookiefile"] = str(cookie_path)
-        elif cookie_path.is_dir():
-            from ....io import echo_error
+        c_path = Path(c)
+        if c_path.is_file():
+            opts["cookiefile"] = str(c_path)
+        elif c_path.is_dir():
+            from ....io import error
 
-            echo_error(f"Path exists but is not a file: {cookie_path}")
+            error(f"Path exists but is not a file: {c_path}")
         else:
-            opts["cookiesfrombrowser"] = (cookies,)
+            opts["cookiesfrombrowser"] = (c,)
 
     def add_subtitles(self, opts: dict[str, Any]) -> None:
+        """Enable subtitle download/embedding according to applied options."""
         if not self.applied["subtitles"]:
             return
         opts["writesubtitles"] = True
@@ -44,3 +46,20 @@ class Extras:
 
             opts["embedsubtitles"] = True
             opts.setdefault("postprocessors", []).append({"key": "FFmpegEmbedSubtitle"})
+
+    def merge_user_args(self, opts: dict[str, Any]) -> None:
+        """Merge user-supplied yt-dlp args into opts, extending postprocessors."""
+        a = self.applied["ytdlp_args"]
+        if not a:
+            return
+
+        for k, v in a.items():
+            if k == "postprocessors":
+                existing = opts.get(k, [])
+                if isinstance(v, list):
+                    existing.extend(v)
+                else:
+                    existing.append(v)
+                opts[k] = existing
+            else:
+                opts[k] = v

@@ -6,13 +6,11 @@ class DownloadParams:
     """
     Data container for all download configuration parameters.
 
-    Aggregates all settings required for a download operation: URL, format
-    preferences (codec, bitrate, quality), output handling (path, keep, save),
-    and authentication (cookies). All fields are required at instantiation
-    to ensure explicit configuration.
+    Aggregates settings for a download: URL, format preferences (codec, bitrate,
+    quality), output handling (path, keep, save), and authentication (cookies).
 
     Attributes:
-        url: Target YouTube/YouTube Music URL.
+        url: Target URL.
         codec: Audio format (mp3, aac, flac, m4a, flac, opus, vorbis, wav, alac).
         container: Video format (mp4, mov, mkv, webm, avi, flv).
         kbps: Audio bitrate in kbps.

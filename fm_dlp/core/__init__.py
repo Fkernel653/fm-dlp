@@ -1,9 +1,8 @@
-"""Core package for fm-dlp."""
-
-from .commands.downloader import Download, DownloadParams, run_downloader
-from .commands.search import Search
-from .config import PathManager
-from .io import echo, echo_error, set_colors
+from .commands.downloader.download.downloader import Download, run_downloader
+from .commands.downloader.params import DownloadParams
+from .commands.search.search import Search
+from .config.path import PathManager
+from .io import echo, error, set_colors
 
 __all__ = [
     "Download",
@@ -11,7 +10,7 @@ __all__ = [
     "PathManager",
     "Search",
     "echo",
-    "echo_error",
+    "error",
     "run_downloader",
     "set_colors",
 ]

@@ -210,17 +210,29 @@ fm-dlp download https://music.youtube.com/watch?v=DVDiOMoW0wU
 **With custom settings:**
 
 ```bash
-# Download as high-quality MP3 with metadata
-fm-dlp download "URL" --codec mp3 --kbps 320 --path ~/Music
+# High-quality MP3 with metadata (long flags)
+fm-dlp download "URL" --kbps 320 --codec mp3
 
-# Download video in 1080p
-fm-dlp download "URL" --quality 1080p --codec mp4
+# 1080p MP4 video (short flags)
+fm-dlp download "URL" -Q 1080p -cc mp4
 
-# Batch download from file
-fm-dlp download urls.txt --jobs 3 --quiet
+# Batch download from file (mixed)
+fm-dlp download urls.txt -j 3 --keep
 
-# Use saved config and cookies from browser
-fm-dlp download "URL" --use-config --cookies chrome
+# Use saved config and browser cookies (mixed)
+fm-dlp download "URL" -u --cookies chrome
+
+# Download subtitles and embed them (short flags)
+fm-dlp download "URL" -S -Sl "en,ru" -eS
+
+# Video-only download in 720p (long flags)
+fm-dlp download "URL" --only-video --quality 720p --container mkv
+
+# Audio with custom ffmpeg path and no metadata (mixed)
+fm-dlp download "URL" -c flac -K 256 --no-metadata -fp /usr/bin/ffmpeg
+
+# Playlist expansion with extra yt-dlp args (mixed)
+fm-dlp download "URL" -P -y '{"retries": 3}'
 ```
 
 <details>

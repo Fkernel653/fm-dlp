@@ -1,15 +1,31 @@
 from typing import Any
 
-from ....codecs import AUDIO_CODECS, VIDEO_CONTAINERS
-
 
 class Media:
     """Media-related steps of OptionsBuilder (format + postprocessors)."""
 
     def __init__(self, applied: dict[str, Any]):
         self.applied = applied
+
         self.codec = applied["codec"]
         self.container = applied["container"]
+
+    def build_media_opts(self, opts: dict[str, Any]) -> None:
+        from ....codecs import AUDIO_CODECS, VIDEO_CONTAINERS
+
+        q = self._parse_quality()
+        is_audio = self.codec in AUDIO_CODECS
+        is_container = self.container in VIDEO_CONTAINERS
+
+        if self.applied["only_video"]:
+            opts["format"] = q
+            if is_container:
+                self._add_convertor(opts, self.container)
+        elif is_audio and not is_container:
+            self._build_only_audio(opts)
+        elif is_container:
+            opts["format"] = f"{q}+bestaudio/best"
+            self._add_convertor(opts, self.container if not is_audio else self.codec)
 
     def _parse_quality(self) -> str | None:
         q = self.applied["quality"]
@@ -30,21 +46,6 @@ class Media:
         opts["postprocessors"].append(
             {"key": "FFmpegVideoConvertor", "preferedformat": fmt}
         )
-
-    def build_media_opts(self, opts: dict[str, Any]) -> None:
-        quality = self._parse_quality()
-        is_audio = self.codec in AUDIO_CODECS
-        is_container = self.container in VIDEO_CONTAINERS
-
-        if self.applied["only_video"]:
-            opts["format"] = quality
-            if is_container:
-                self._add_convertor(opts, self.container)
-        elif is_audio and not is_container:
-            self._build_only_audio(opts)
-        elif is_container:
-            opts["format"] = f"{quality}+bestaudio/best"
-            self._add_convertor(opts, self.container if not is_audio else self.codec)
 
     def _build_only_audio(self, opts: dict[str, Any]) -> None:
         opts["format"] = "bestaudio/best"

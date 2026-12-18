@@ -47,27 +47,25 @@ class BaseProvider(ABC):
         raw: bool,
         only_url: bool,
     ) -> Generator[str, None, None]:
-        """
-        Generic search method that handles common logic across providers.
-        """
-        results = self._extract_results(query, limit, is_track)
+        """Generic search method that handles common logic across providers."""
+        r = self._extract_results(query, limit, is_track)
 
-        if not results:
+        if not r:
             yield self._get_empty_message(query, is_track)
             return
 
         from itertools import islice
 
         if raw:
-            for entry in islice(results, limit):
+            for entry in islice(r, limit):
                 yield str(entry) + "\n"
             return
 
-        for num, entry in enumerate(islice(results, limit), 1):
-            url = self._extract_url(entry, is_track)
-            if not url:
+        for n, e in enumerate(islice(r, limit), 1):
+            u = self._extract_url(e, is_track)
+            if not u:
                 continue
             if only_url:
-                yield url
-            elif formatted := self._fmt_entry(entry, num, is_track):
+                yield u
+            elif formatted := self._fmt_entry(e, n, is_track):
                 yield formatted

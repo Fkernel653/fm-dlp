@@ -14,16 +14,10 @@ BOLD_CYAN = "\033[1;36m"
 colors_enabled = True
 
 
-def echo(text: str, file: TextIO = sys.stdout) -> None:
+def echo(text: str, quiet: bool = False, file: TextIO = sys.stdout) -> None:
     """Print a message to the specified output stream with a newline."""
-    file.write(text + "\n")
-
-
-def echo_error(text: str, exit: bool = True) -> None:
-    """Print an error message to stderr and terminate execution."""
-    echo(error(text), file=sys.stderr)
-    if exit:
-        sys.exit(1)
+    if not quiet:
+        file.write(text + "\n")
 
 
 def set_colors(enabled: bool):
@@ -33,34 +27,46 @@ def set_colors(enabled: bool):
 
 def styled(text: str, color: str) -> str:
     """Apply ANSI color codes to text if color output is enabled."""
-    if colors_enabled:
-        return color + text + RESET
-    return text
+    result = color + text + RESET if colors_enabled else text
+    return result
 
 
-def info(text: str, prefix: str = "Info: ") -> str:
+def info(
+    text: str, quiet: bool = False, echo_out: bool = True, prefix: str = "Info: "
+) -> str:
     """Format text as an informational message with bold cyan coloring."""
-    if colors_enabled:
-        return BOLD_CYAN + prefix + RESET + text
-    return prefix + text
+    result = (BOLD_CYAN + prefix + RESET + text) if colors_enabled else (prefix + text)
+    if not quiet and echo_out:
+        echo(result)
+    return result
 
 
-def success(text: str, prefix: str = "Success: ") -> str:
+def success(
+    text: str, quiet: bool = False, echo_out: bool = True, prefix: str = "Success: "
+) -> str:
     """Format text as a success message with bold green coloring."""
-    if colors_enabled:
-        return BOLD_GREEN + prefix + RESET + text
-    return prefix + text
+    result = (BOLD_GREEN + prefix + RESET + text) if colors_enabled else (prefix + text)
+    if not quiet and echo_out:
+        echo(result)
+    return result
 
 
-def warning(text: str, prefix: str = "Warning: ") -> str:
+def warning(
+    text: str, warnings: bool = True, echo_out: bool = True, prefix: str = "Warning: "
+) -> str:
     """Format text as a warning message with bold yellow coloring."""
-    if colors_enabled:
-        return BOLD_YELLOW + prefix + RESET + text
-    return prefix + text
+    result = (
+        (BOLD_YELLOW + prefix + RESET + text) if colors_enabled else (prefix + text)
+    )
+    if warnings and echo_out:
+        echo(result)
+    return result
 
 
-def error(text: str, prefix: str = "Error: ") -> str:
+def error(text: str, echo_out: bool = True, prefix: str = "Error: ") -> str:
     """Format text as an error message with bold red coloring."""
-    if colors_enabled:
-        return BOLD_RED + prefix + RESET + text
-    return prefix + text
+    result = (BOLD_RED + prefix + RESET + text) if colors_enabled else (prefix + text)
+    if echo_out:
+        echo(result, file=sys.stderr)
+        sys.exit(1)
+    return result

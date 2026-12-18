@@ -35,7 +35,7 @@ class URLParser:
         return self._split(self.urls)
 
     def _parse_url_file(self, file_path: Path) -> list[str]:
-        from ...io import echo, echo_error, info
+        from ...io import error, info
 
         try:
             content = file_path.read_text(encoding="utf-8")
@@ -51,7 +51,7 @@ class URLParser:
                 for exc, fn in _ERRORS
                 if isinstance(e, exc)
             )
-            echo_error(msg)
+            error(msg)
             return []
 
         urls = [
@@ -61,7 +61,6 @@ class URLParser:
             for u in self._split(line)
         ]
 
-        if not self.quiet:
-            echo(info(f"Loaded {len(urls)} URLs from file: {self.urls}"))
+        info(f"Loaded {len(urls)} URLs from file: {self.urls}", self.quiet)
 
         return urls

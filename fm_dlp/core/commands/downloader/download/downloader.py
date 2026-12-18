@@ -8,22 +8,15 @@ class Download:
     """
     Async YouTube audio/video downloader built on top of yt-dlp.
 
-    This class encapsulates the full download lifecycle: URL parsing,
-    configuration resolution (including user-defined config), executor
-    selection, concurrent task execution, and lazy loading of heavy
-    dependencies (yt-dlp).
+    Encapsulates the full download lifecycle: URL parsing, config resolution
+    (including user-defined config), executor selection, concurrent task
+    execution, and lazy loading of heavy dependencies (yt-dlp).
 
     Key features:
-        - Concurrency is throttled by the 'jobs' parameter via an
-          asyncio.Semaphore, preventing system overload.
-        - Download results are exposed as an async iterator (__aiter__),
-          allowing results to be consumed as they complete.
-        - Can be used as an async context manager: on exit, the executor
-          pool is gracefully shut down.
+        - Concurrency throttled via asyncio.Semaphore (`jobs` param).
+        - Results exposed as an async iterator (`__aiter__`).
+        - Usable as an async context manager (graceful executor shutdown).
         - Supports subtitle download/embedding and arbitrary yt-dlp args.
-
-    Args:
-        params (DownloadParams): Download parameters
     """
 
     def __init__(self, params: DownloadParams):
@@ -39,7 +32,6 @@ class Download:
         self._url_list = self._expand(urls) if self.applied["playlist"] else urls
 
     def _expand(self, urls: list[str]) -> list[str]:
-        """Expand playlist URLs into individual video URLs."""
         out: list[str] = []
         for url in urls:
             out.extend(self._sync.extract_urls(url))
