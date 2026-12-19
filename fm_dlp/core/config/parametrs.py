@@ -1,6 +1,6 @@
 from typing import Any
 
-from ..commands.downloader.params import DownloadParams
+from ..commands.download.params import DownloadParams
 from ..io import error, success
 from .manager import PARAM_KEY, ConfigManager
 

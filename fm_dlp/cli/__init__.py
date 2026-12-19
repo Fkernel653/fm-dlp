@@ -55,7 +55,8 @@ def main():
 
         elif a.command == "search":
             """Search YouTube/YTMusic and echo each formatted result."""
-            from fm_dlp.core import Search, echo, set_colors
+            from fm_dlp.core.commands.search.executor import Search
+            from fm_dlp.core.io import echo, set_colors
 
             set_colors(color)
 
@@ -72,13 +73,12 @@ def main():
 
         elif a.command == "download":
             """Resolve path, then run the async downloader."""
-            from fm_dlp.core import (
-                DownloadParams,
-                PathManager,
-                error,
+            from fm_dlp.core.commands.download.executor.async_download import (
                 run_downloader,
-                set_colors,
             )
+            from fm_dlp.core.commands.download.params import DownloadParams
+            from fm_dlp.core.config.path import PathManager
+            from fm_dlp.core.io import error, set_colors
 
             set_colors(color)
 

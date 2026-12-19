@@ -1,10 +1,10 @@
 from ..config import DownloadConfig
 from ..params import DownloadParams
 from ..parser import URLParser
-from .sync_download import Sync
+from .sync_download import SyncDownload
 
 
-class Download:
+class AsyncDownload:
     """
     Async YouTube audio/video downloader built on top of yt-dlp.
 
@@ -26,7 +26,7 @@ class Download:
         self.c.save_config()
 
         self.applied = self.c.apply_config()
-        self._sync = Sync(self.params, self.applied)
+        self._sync = SyncDownload(self.params, self.applied)
 
         urls = URLParser(params.url, self.applied["quiet"]).parse()
         self._url_list = self._expand(urls) if self.applied["playlist"] else urls
@@ -69,7 +69,7 @@ class Download:
 
 async def run_downloader(params: DownloadParams) -> None:
     """Run downloader with given parameters."""
-    async with Download(params) as dl:
+    async with AsyncDownload(params) as dl:
         try:
             await dl.download_all()
         except Exception:

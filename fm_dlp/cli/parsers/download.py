@@ -1,8 +1,4 @@
 def create_download_parser(subparsers):
-    import os
-
-    from fm_dlp.core.codecs import AUDIO_CODECS, VIDEO_CONTAINERS
-
     download_parser = subparsers.add_parser(
         "download",
         help="Download audio or video content from supported platforms",
@@ -15,6 +11,9 @@ def create_download_parser(subparsers):
         type=str,
         help="Single URL or comma/space-separated list of URLs. Can also be a path to a text file containing URLs (one per line).",
     )
+
+    from fm_dlp.core.codecs import AUDIO_CODECS, VIDEO_CONTAINERS
+
     add_arg(
         "-c",
         "--codec",
@@ -42,6 +41,8 @@ def create_download_parser(subparsers):
         type=str,
         help="Video quality preset: best, worst, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p, or custom height (e.g., 720).",
     )
+
+    import os
 
     cpu = os.cpu_count() or 1
     default_j = min(5, cpu)

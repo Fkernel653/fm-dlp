@@ -7,15 +7,6 @@ class Search:
 
     Delegates to YouTubeProvider or YouTubeMusicProvider based on `yt_video`.
     Handles errors, colors, and result formatting.
-
-    Args:
-        query (str): Search query.
-        limit (int): Max results.
-        yt_video (bool): Search YouTube if True, YouTube Music otherwise.
-        album (bool): Search albums/playlists if True, tracks otherwise.
-        raw (bool): Emit raw dicts instead of formatted strings.
-        only_url (bool): Emit URLs only.
-        color (bool): Enable ANSI colors.
     """
 
     def __init__(

@@ -6,8 +6,21 @@ from ..options.builder import OptionsBuilder
 from ..params import DownloadParams
 
 
-class Sync:
-    """Single-URL download steps."""
+class SyncDownload:
+    """
+    Synchronous single-URL download layer built on top of yt-dlp.
+
+    Blocking parts of the download lifecycle: option building, playlist
+    expansion, and the synchronous download call. Driven from async code
+    via ``asyncio.to_thread`` by :class:`AsyncDownload`.
+
+    Key features:
+        - Lazy yt-dlp loading (``_get_ytdlp``).
+        - Playlist expansion via ``extract_urls`` (flat, fallback to URL).
+        - Applies ``applied`` config, normalizes incompatible combos
+          (e.g. disables metadata for WAV).
+        - ``download_url`` returns a formatted success message for streaming.
+    """
 
     def __init__(
         self,
@@ -17,6 +30,7 @@ class Sync:
         self.params = params
         self.applied = applied
 
+        self.opts = OptionsBuilder(self.params, self.applied).build()
         self._YoutubeDL = None
 
     async def download_url(self, url: str) -> str | None:
@@ -69,7 +83,5 @@ class Sync:
 
     def sync_download(self, url: str) -> None:
         """Download the URL synchronously using configured yt-dlp options."""
-        options = OptionsBuilder(self.params, self.applied).build()
-
-        with self._get_ytdlp()(options) as ydl:  # pyright: ignore[reportArgumentType]
+        with self._get_ytdlp()(self.opts) as ydl:  # pyright: ignore[reportArgumentType]
             ydl.download([url])
