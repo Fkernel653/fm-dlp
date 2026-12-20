@@ -2,6 +2,7 @@ from pathlib import Path
 from typing import Any
 
 from ..params import DownloadParams
+from .codecs import AUDIO_CODECS, VIDEO_CONTAINERS
 from .extras import Extras
 from .media import Media
 
@@ -56,9 +57,9 @@ class OptionsBuilder:
             opts["color"] = "never"
 
         self._extras.add_cookies(opts)
-        self._media.build_media_opts(opts)
+        self._media.build_media_opts(opts, AUDIO_CODECS, VIDEO_CONTAINERS)
 
-        self._extras.add_subtitles(opts)
+        self._extras.add_subtitles(opts, VIDEO_CONTAINERS)
         self._extras.merge_user_args(opts)
 
         return opts

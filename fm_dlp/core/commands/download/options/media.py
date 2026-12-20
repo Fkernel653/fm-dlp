@@ -10,9 +10,9 @@ class Media:
         self.codec = applied["codec"]
         self.container = applied["container"]
 
-    def build_media_opts(self, opts: dict[str, Any]) -> None:
-        from ....codecs import AUDIO_CODECS, VIDEO_CONTAINERS
-
+    def build_media_opts(
+        self, opts: dict[str, Any], AUDIO_CODECS: tuple, VIDEO_CONTAINERS: tuple
+    ) -> None:
         q = self._parse_quality()
         is_audio = self.codec in AUDIO_CODECS
         is_container = self.container in VIDEO_CONTAINERS

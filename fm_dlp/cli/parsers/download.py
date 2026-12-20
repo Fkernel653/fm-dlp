@@ -12,7 +12,10 @@ def create_download_parser(subparsers):
         help="Single URL or comma/space-separated list of URLs. Can also be a path to a text file containing URLs (one per line).",
     )
 
-    from fm_dlp.core.codecs import AUDIO_CODECS, VIDEO_CONTAINERS
+    from fm_dlp.core.commands.download.options.codecs import (
+        AUDIO_CODECS,
+        VIDEO_CONTAINERS,
+    )
 
     add_arg(
         "-c",

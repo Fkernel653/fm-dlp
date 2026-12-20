@@ -25,7 +25,7 @@ class Extras:
         else:
             opts["cookiesfrombrowser"] = (c,)
 
-    def add_subtitles(self, opts: dict[str, Any]) -> None:
+    def add_subtitles(self, opts: dict[str, Any], VIDEO_CONTAINERS: tuple) -> None:
         """Enable subtitle download/embedding according to applied options."""
         if not self.applied["subtitles"]:
             return
@@ -36,8 +36,6 @@ class Extras:
         opts["writeautomaticsub"] = self.applied["auto_subs"]
 
         if self.applied["embed_subs"]:
-            from ....codecs import VIDEO_CONTAINERS
-
             codec_is_video = (
                 self.applied["codec"] in VIDEO_CONTAINERS or self.applied["only_video"]
             )
