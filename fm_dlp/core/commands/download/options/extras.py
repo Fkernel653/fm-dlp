@@ -53,6 +53,10 @@ class Extras:
         if not a:
             return
 
+        import ast
+
+        a = ast.literal_eval(a)
+
         for k, v in a.items():
             if k == "postprocessors":
                 existing = opts.get(k, [])
