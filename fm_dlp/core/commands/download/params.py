@@ -61,4 +61,4 @@ class DownloadParams:
     embed_subs: bool
     auto_subs: bool
     color: bool
-    ytdlp_args: dict[str, object] | None
+    ytdlp_args: str | None
