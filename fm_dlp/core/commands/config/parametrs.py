@@ -1,7 +1,7 @@
 from typing import Any
 
-from ..commands.download.params import DownloadParams
-from ..io import error, success
+from ...io import error, success
+from ..download.params import DownloadParams
 from .manager import PARAM_KEY, ConfigManager
 
 _FIELDS = (

@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Any
 
-from ..io import warning
+from ...io import warning
 
 
 def get_config_dir(dir_name: str = "fm-dlp") -> Path:

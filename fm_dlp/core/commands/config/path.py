@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from ..io import error, success, warning
+from ...io import error, success, warning
 from .manager import PARAM_KEY, PATH_KEY, ConfigManager
 
 
