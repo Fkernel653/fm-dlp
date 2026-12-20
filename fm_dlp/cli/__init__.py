@@ -46,12 +46,12 @@ def main():
 
         if a.command == "config":
             """Persist the download directory to the config file."""
-            from fm_dlp.core.config.path import PathManager
+            from fm_dlp.core.commands.config.path import PathManager
             from fm_dlp.core.io import set_colors
 
             set_colors(color)
 
-            PathManager(a.quiet, a.config_file).set_path(a.path)
+            PathManager(a.quiet, a.warnings, a.config_file).set_path(a.path)
 
         elif a.command == "search":
             """Search YouTube/YTMusic and echo each formatted result."""
@@ -77,12 +77,9 @@ def main():
                 run_downloader,
             )
             from fm_dlp.core.commands.download.params import DownloadParams
-            from fm_dlp.core.config.path import PathManager
             from fm_dlp.core.io import error, set_colors
 
             set_colors(color)
-
-            path = a.path or PathManager(a.quiet, a.config_file).get_path()
 
             import shutil
 
@@ -109,7 +106,7 @@ def main():
                         keep=a.keep,
                         save=a.save,
                         use_config=a.use_config,
-                        path=path,
+                        path=a.path,
                         ffmpeg_path=a.ffmpeg_path,
                         config_file=a.config_file,
                         only_video=a.only_video,

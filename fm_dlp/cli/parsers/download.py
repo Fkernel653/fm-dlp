@@ -160,8 +160,8 @@ def create_download_parser(subparsers):
     add_arg(
         "-y",
         "--ytdlp-args",
-        type=dict,
-        metavar="dict",
+        type=str,
+        metavar="dict as a str",
         help=(
             "Extra yt-dlp options as a dict object. "
             "Merged last; 'postprocessors' are extended, other keys override."
