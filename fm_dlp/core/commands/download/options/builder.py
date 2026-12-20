@@ -18,27 +18,27 @@ class OptionsBuilder:
 
     def build(self) -> dict[str, Any]:
         """Build a complete yt-dlp options dictionary for the download."""
-        from ....config.path import PathManager
+        from ...config.path import PathManager
 
         pm = PathManager(True, self.params.warnings, self.params.config_file)
-        download_path = Path(self.params.path or pm.get_path())
+        path = Path(self.params.path or pm.get_path())
 
-        q, j, r, ffp = (
+        q, w, j = (
             self.applied["quiet"],
+            self.applied["warnings"],
             self.applied["jobs"],
-            self.applied["remote"],
-            self.applied["ffmpeg_path"],
         )
 
-        w, o = (
-            q or not self.applied["warnings"],
-            str(download_path / "%(title)s.%(ext)s"),
-        )
+        if not path.is_dir():
+            from ....io import warning
 
-        base_opts = {
+            warning("Failed to find download path. Home directory is used!", w)
+            path = Path.home()
+
+        opts = {
             "quiet": q,
-            "no_warnings": w,
-            "outtmpl": o,
+            "no_warnings": q or not w,
+            "outtmpl": str(path / "%(title)s.%(ext)s"),
             "concurrent_downloads": j,
             "concurrent_fragment_downloads": j,
             "extractor_retries": 3,
@@ -46,20 +46,19 @@ class OptionsBuilder:
             "keepvideo": self.applied["keep"],
         }
 
-        if ffp:
-            base_opts["ffmpeg_location"] = ffp
+        if fp := self.applied["ffmpeg_path"]:
+            opts["ffmpeg_location"] = fp
 
-        if r:
-            rem = "ejs:npm" if r == "npm" else "ejs:github"
-            base_opts["remote"] = [rem]
+        if r := self.applied["remote"]:
+            opts["remote"] = ["ejs:npm" if r == "npm" else "ejs:github"]
 
         if not self.params.color:
-            base_opts["color"] = "never"
+            opts["color"] = "never"
 
-        self._extras.add_cookies(base_opts)
-        self._media.build_media_opts(base_opts)
+        self._extras.add_cookies(opts)
+        self._media.build_media_opts(opts)
 
-        self._extras.add_subtitles(base_opts)
-        self._extras.merge_user_args(base_opts)
+        self._extras.add_subtitles(opts)
+        self._extras.merge_user_args(opts)
 
-        return base_opts
+        return opts

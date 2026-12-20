@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...config.parametrs import _FIELDS, ParametersManager
+from ..config.parametrs import _FIELDS, ParametersManager
 from .params import DownloadParams
 
 
