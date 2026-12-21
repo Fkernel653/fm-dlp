@@ -108,7 +108,7 @@ def create_download_parser(subparsers):
         "--config-file",
         type=str,
         metavar="PATH",
-        help="Path to a custom TOML config file. Overrides the platform-specific default.",
+        help="Path to a custom JSON config file. Overrides the platform-specific default.",
     )
     add_arg(
         "-v",

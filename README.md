@@ -93,15 +93,15 @@ fm-dlp config <path> [OPTIONS]
 | --------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `path`                | **Required** | Default directory path where downloaded files will be saved. Use absolute path for best results (e.g., '/home/user/Music' or 'C:\Music'). |
 | `-q`, `--quiet`       | `False`      | Suppress output messages.                                                                                                                 |
-| `-C`, `--config-file` | `None`       | Path to a custom TOML config file. Overrides the platform-specific default.                                                               |
+| `-C`, `--config-file` | `None`       | Path to a custom JSON config file. Overrides the platform-specific default.                                                               |
 
 **Config Location:**
 
-- **Windows:** `%LOCALAPPDATA%/fm-dlp/config.toml`
-- **macOS:** `~/Library/Application Support/fm-dlp/config.toml`
-- **Linux:** `~/.config/fm-dlp/config.toml`
+- **Windows:** `%LOCALAPPDATA%/fm-dlp/config.json`
+- **macOS:** `~/Library/Application Support/fm-dlp/config.json`
+- **Linux:** `~/.config/fm-dlp/config.json`
 
-> To use a config file at a custom location, pass `--config-file /path/to/config.toml` to the `download` command.
+> To use a config file at a custom location, pass `--config-file /path/to/config.json` to the `download` command.
 
 ---
 
@@ -148,7 +148,7 @@ fm-dlp download <urls> [OPTIONS]
 | `-u`, `--use-config`      | `False`         | Use saved parameters from config file as defaults.                                                                                                                                                                 |
 | `-p`, `--path`            | Configured path | Custom download directory path. Uses configured default if not specified.                                                                                                                                          |
 | `-fp`, `--ffmpeg-path`    | `None`          | Path to ffmpeg binary or directory containing ffmpeg/ffprobe. Passed to yt-dlp as ffmpeg_location. If omitted, yt-dlp searches PATH.                                                                               |
-| `-C`, `--config-file`     | `None`          | Path to a custom TOML config file. Overrides the platform-specific default.                                                                                                                                        |
+| `-C`, `--config-file`     | `None`          | Path to a custom JSON config file. Overrides the platform-specific default.                                                                                                                                        |
 | `-v`, `--only-video`      | `False`         | Download a video file without audio track (video-only). Useful for editing, re-encoding, or when audio is not needed.                                                                                              |
 | `-P`, `--playlist`        | `False`         | Expand playlist URLs into individual videos before downloading. Disable for faster startup when URLs are single videos.                                                                                            |
 | `--cookies`               | `None`          | Path to cookies file (e.g., 'cookies.txt') for authenticated downloads, or browser name ('brave', 'chrome', 'chromium', 'edge', 'opera', 'vivaldi', 'whale', 'firefox', 'safari') to extract cookies from browser. |

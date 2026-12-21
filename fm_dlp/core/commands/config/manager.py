@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from typing import Any
 
@@ -23,20 +24,20 @@ def get_config_dir(dir_name: str = "fm-dlp") -> Path:
     return d / dir_name
 
 
-CONFIG_FILE = get_config_dir() / "config.toml"
+CONFIG_FILE = get_config_dir() / "config.json"
 PARAM_KEY = "parameters"
 PATH_KEY = "path"
 
 
 class ConfigManager:
     """
-    Manage application configuration stored in a TOML file.
+    Manage application configuration stored in a JSON file.
 
     Attributes:
         warnings (bool): Show warning output if True.
-        config_file (Path): Resolved path to the TOML config file. Falls back
+        config_file (Path): Resolved path to the JSON config file. Falls back
             to the platform-specific default when `config_file` is missing
-            or not a `.toml` file.
+            or not a `.json` file.
     """
 
     def __init__(self, warnings: bool = True, config_file: str | None = None):
@@ -46,9 +47,9 @@ class ConfigManager:
         if c is None:
             self.config_file = CONFIG_FILE
         else:
-            if not c.endswith(".toml"):
+            if not c.endswith(".json"):
                 warning(
-                    f"Config file '{c}' is not a .toml file. Using default.",
+                    f"Config file '{c}' is not a .json file. Using default.",
                     self.warnings,
                 )
                 c = CONFIG_FILE
@@ -57,58 +58,27 @@ class ConfigManager:
             self.config_file = c
 
     def load_config(self) -> dict[str, Any]:
-        """Load and parse the TOML config. Returns {} if missing/corrupted."""
-        import tomllib
-
-        if not self.config_file.exists():
+        """Load and parse the JSON config. Returns {} if missing/corrupted."""
+        c = self.config_file
+        if not c.exists():
             return {}
         try:
-            content = self.config_file.read_text("utf-8")
-            return tomllib.loads(content)
-        except (tomllib.TOMLDecodeError, OSError):
-            warning("Config file is corrupted.", self.warnings)
+            content = c.read_text("utf-8")
+            data = json.loads(content)
+            if not isinstance(data, dict):
+                warning(f"Config file '{c}' is corrupted.", self.warnings)
+                return {}
+            return data
+        except (json.JSONDecodeError, OSError):
+            warning(f"Config file '{c}' is corrupted.", self.warnings)
             return {}
 
     def update_config(self, data: dict[str, Any]) -> bool:
         """Write `data` to the config file. Returns True on success."""
         try:
             self.config_file.parent.mkdir(parents=True, exist_ok=True)
-            toml_content = TOMLSerializer.dumps(data)
-            self.config_file.write_text(toml_content, "utf-8")
+            content = json.dumps(data, indent=2, ensure_ascii=False)
+            self.config_file.write_text(content + "\n", "utf-8")
             return True
-        except (PermissionError, OSError):
+        except (PermissionError, OSError, TypeError):
             return False
-
-
-class TOMLSerializer:
-    """Serializes Python dictionaries to TOML format."""
-
-    @classmethod
-    def dumps(cls, data: dict[str, Any]) -> str:
-        """Serialize a dictionary to a TOML string."""
-        lines = []
-        for k, v in data.items():
-            if isinstance(v, dict):
-                lines.append(f"[{k}]")
-                for sub_key, sub_value in v.items():
-                    lines.append(f"{sub_key} = {cls._value_to_str(sub_value)}")
-            else:
-                lines.append(f"{k} = {cls._value_to_str(v)}")
-            lines.append("")
-        return "\n".join(lines)
-
-    @classmethod
-    def _value_to_str(cls, value: Any) -> str:
-        if value is None:
-            return '""'
-        if isinstance(value, str):
-            return f'"{value}"'
-        elif isinstance(value, bool):
-            return "true" if value else "false"
-        elif isinstance(value, dict):
-            items = []
-            for k, v in value.items():
-                key_str = f'"{k}"' if not isinstance(k, str) else k
-                items.append(f"{key_str} = {cls._value_to_str(v)}")
-            return f"{{ {', '.join(items)} }}"
-        return str(value)
