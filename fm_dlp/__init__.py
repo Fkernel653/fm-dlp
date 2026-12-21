@@ -19,4 +19,4 @@ Usage Examples:
 For more information, visit: https://codeberg.org/Fkernel653/fm-dlp
 """
 
-__version__ = "4.9.9.3.8"
+__version__ = "4.9.9.4"
