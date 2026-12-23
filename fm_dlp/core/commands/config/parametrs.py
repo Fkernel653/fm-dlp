@@ -47,7 +47,7 @@ class ParametersManager:
         self.quiet = quiet
         self.manager = ConfigManager(warnings, config_file)
 
-    def set_parameters(self, params: DownloadParams) -> bool:
+    def set_parameters(self, params: DownloadParams) -> None:
         """Write download parameters to the `[parameters]` table."""
         try:
             config = self.manager.load_config()
@@ -64,15 +64,11 @@ class ParametersManager:
                 error(
                     f"Failed to write {self.manager.config_file}",
                 )
-                return False
 
             success("Parameters have been successfully saved", self.quiet)
 
-            return True
-
         except OSError as e:
             error(f"Failed to save configuration: {e}")
-            return False
 
     def get_parameters(self) -> dict[str, Any]:
         """Retrieve download parameters from the [parameters] table."""
