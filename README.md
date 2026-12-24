@@ -54,8 +54,8 @@ fm-dlp download "URL"   # Download audio/video
 
 ## Requirements
 
-- **Python 3.11+** - tomllib support
-- **FFmpeg** - Requires for audio/video processing. Install via:
+- **Python 3.11+** — required by `yt-dlp`
+- **FFmpeg** — Requires for audio/video processing. Install via:
   - **macOS:** `brew install ffmpeg`
   - **Linux:**
     - **Debian:** `sudo apt install ffmpeg`
@@ -63,7 +63,7 @@ fm-dlp download "URL"   # Download audio/video
     - **Arch Linux:** `sudo pacman -S ffmpeg`
   - **Windows:** Download from [ffmpeg.org](https://ffmpeg.org/download.html#build-windows) and add to PATH
 
-> If `ffmpeg` is not on your `PATH`, you can point fm-dlp directly to it with `--ffmpeg-path` (see [`download`](#download)).
+> If `ffmpeg` is not on your `PATH`, you can point fm-dlp directly to it with `-fp`/`--ffmpeg-path` (see [`download`](#download)).
 
 ---
 
@@ -101,7 +101,7 @@ fm-dlp config <path> [OPTIONS]
 - **macOS:** `~/Library/Application Support/fm-dlp/config.json`
 - **Linux:** `~/.config/fm-dlp/config.json`
 
-> To use a config file at a custom location, pass `--config-file /path/to/config.json` to the `download` command.
+> To use a config file at a custom location, pass `-С`/`--config-file /path/to/config.json` to the `download` command.
 
 ---
 
@@ -132,32 +132,32 @@ Download audio or video content from supported platforms (YouTube, YTMusic, and 
 fm-dlp download <urls> [OPTIONS]
 ```
 
-| Option                    | Default         | Description                                                                                                                                                                                                        |
-| ------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `url`                     | **Required**    | Single URL or comma/space-separated list of URLs. Can also be a path to a text file containing URLs (one per line).                                                                                                |
-| `-c`, `--codec`           | `None`          | Audio codec (mp3, aac, flac, m4a, opus, vorbis, wav, alac).                                                                                                                                                        |
-| `-cc`, `--container`      | `None`          | Video container (mp4, mov, mkv, webm, avi, flv).                                                                                                                                                                   |
-| `-K`, `--kbps`            | `None`          | Audio bitrate in kbps (64, 128, 192, 256, 320). Higher bitrate = better quality but larger file size.                                                                                                              |
-| `-Q`, `--quality`         | `None`          | Video quality preset: best, worst, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p, or custom height (e.g., 720).                                                                                                |
-| `-j`, `--jobs`            | `5`             | Maximum number of concurrent downloads. Increase for faster batch downloads.                                                                                                                                       |
-| `-q`, `--quiet`           | `False`         | Suppress yt-dlp output messages. Errors will still be shown.                                                                                                                                                       |
-| `--no-warnings`           | `False`         | Suppress yt-dlp warnings. Errors will still be shown.                                                                                                                                                              |
-| `--no-metadata`           | `False`         | Disable embedding metadata (title, artist, album) and thumbnail into audio files.                                                                                                                                  |
-| `-k`, `--keep`            | `False`         | Keep the original downloaded file after conversion/post-processing. Useful when you want to retain both the original and converted versions.                                                                       |
-| `-s`, `--save`            | `False`         | Saving settings (except URL)                                                                                                                                                                                       |
-| `-u`, `--use-config`      | `False`         | Use saved parameters from config file as defaults.                                                                                                                                                                 |
-| `-p`, `--path`            | Configured path | Custom download directory path. Uses configured default if not specified.                                                                                                                                          |
-| `-fp`, `--ffmpeg-path`    | `None`          | Path to ffmpeg binary or directory containing ffmpeg/ffprobe. Passed to yt-dlp as ffmpeg_location. If omitted, yt-dlp searches PATH.                                                                               |
-| `-C`, `--config-file`     | `None`          | Path to a custom JSON config file. Overrides the platform-specific default.                                                                                                                                        |
-| `-v`, `--only-video`      | `False`         | Download a video file without audio track (video-only). Useful for editing, re-encoding, or when audio is not needed.                                                                                              |
-| `-P`, `--playlist`        | `False`         | Expand playlist URLs into individual videos before downloading. Disable for faster startup when URLs are single videos.                                                                                            |
-| `--cookies`               | `None`          | Path to cookies file (e.g., 'cookies.txt') for authenticated downloads, or browser name ('brave', 'chrome', 'chromium', 'edge', 'opera', 'vivaldi', 'whale', 'firefox', 'safari') to extract cookies from browser. |
-| `-r`, `--remote`          | `None`          | Download external JavaScript components for bypassing anti-bot protections (e.g., JS challenges). 'github' - download from yt-dlp GitHub repository, 'npm' - download from NPM package registry.                   |
-| `-S`, `--subtitles`       | `False`         | Download subtitles for the video. Use --subtitle-langs to specify languages.                                                                                                                                       |
-| `-Sl`, `--subtitle-langs` | `None`          | Comma-separated subtitle language codes, e.g. 'en,ru,ja'.                                                                                                                                                          |
-| `-eS`, `--embed-subs`     | `False`         | Embed subtitles into the video container (requires FFmpeg).                                                                                                                                                        |
-| `-aS`, `--auto-subs`      | `False`         | Include auto-generated subtitles (in addition to manually uploaded ones).                                                                                                                                          |
-| `-y`, `--ytdlp-args`      | `None`          | Extra yt-dlp options as a dict object. Merged last; 'postprocessors' are extended, other keys override.                                                                                                            |
+| Option                    | Default         | Choices                                                                                                                                   | Description                                                                                                                                                                                      |
+| ------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `url`                     | **Required**    | —                                                                                                                                         | Single URL or comma/space-separated list of URLs. Can also be a path to a text file containing URLs (one per line).                                                                              |
+| `-c`, `--codec`           | `None`          | `mp3`, `aac`, `flac`, `m4a`, `opus`, `vorbis`, `wav`, `alac`                                                                              | Audio codec.                                                                                                                                                                                     |
+| `-cc`, `--container`      | `None`          | `mp4`, `mov`, `mkv`, `webm`, `avi`, `flv`                                                                                                 | Video container.                                                                                                                                                                                 |
+| `-K`, `--kbps`            | `None`          | `64`, `128`, `192`, `256`, `320`                                                                                                          | Audio bitrate in kbps. Higher bitrate = better quality but larger file size.                                                                                                                     |
+| `-Q`, `--quality`         | `None`          | `best`, `worst`, `2160p`, `1440p`, `1080p`, `720p`, `480p`, `360p`, `240p`, `144p`, or custom height (e.g., `720`)                        | Video quality preset.                                                                                                                                                                            |
+| `-j`, `--jobs`            | `min(5, cpu)`   | `1` … `cpu_count` (e.g. `1-8` on an 8-core machine)                                                                                       | Maximum number of concurrent downloads. Increase for faster batch downloads. Capped at the detected number of CPU cores.                                                                         |
+| `-q`, `--quiet`           | `False`         | —                                                                                                                                         | Suppress yt-dlp output messages. Errors will still be shown.                                                                                                                                     |
+| `--no-warnings`           | `False`         | —                                                                                                                                         | Suppress yt-dlp warnings. Errors will still be shown.                                                                                                                                            |
+| `--no-metadata`           | `False`         | —                                                                                                                                         | Disable embedding metadata (title, artist, album) and thumbnail into audio files.                                                                                                                |
+| `-k`, `--keep`            | `False`         | —                                                                                                                                         | Keep the original downloaded file after conversion/post-processing. Useful when you want to retain both the original and converted versions.                                                     |
+| `-s`, `--save`            | `False`         | —                                                                                                                                         | Saving settings (except URL).                                                                                                                                                                    |
+| `-u`, `--use-config`      | `False`         | —                                                                                                                                         | Use saved parameters from config file as defaults.                                                                                                                                               |
+| `-p`, `--path`            | Configured path | —                                                                                                                                         | Custom download directory path. Uses configured default if not specified.                                                                                                                        |
+| `-fp`, `--ffmpeg-path`    | `None`          | —                                                                                                                                         | Path to ffmpeg binary or directory containing ffmpeg. Passed to yt-dlp as ffmpeg_location. If omitted, yt-dlp searches PATH.                                                                     |
+| `-C`, `--config-file`     | `None`          | —                                                                                                                                         | Path to a custom JSON config file. Overrides the platform-specific default.                                                                                                                      |
+| `-v`, `--only-video`      | `False`         | —                                                                                                                                         | Download a video file without audio track (video-only). Useful for editing, re-encoding, or when audio is not needed.                                                                            |
+| `-P`, `--playlist`        | `False`         | —                                                                                                                                         | Expand playlist URLs into individual videos before downloading. Disable for faster startup when URLs are single videos.                                                                          |
+| `--cookies`               | `None`          | `brave`, `chrome`, `chromium`, `edge`, `opera`, `vivaldi`, `whale`, `firefox`, `safari`, or a path to a cookies file (e.g. `cookies.txt`) | Path to cookies file for authenticated downloads, or browser name to extract cookies from browser.                                                                                               |
+| `-r`, `--remote`          | `None`          | `github`, `npm`                                                                                                                           | Download external JavaScript components for bypassing anti-bot protections (e.g., JS challenges). `github` — download from yt-dlp GitHub repository, `npm` — download from NPM package registry. |
+| `-S`, `--subtitles`       | `False`         | —                                                                                                                                         | Download subtitles for the video. Use `--subtitle-langs` to specify languages.                                                                                                                   |
+| `-Sl`, `--subtitle-langs` | `None`          | Comma-separated language codes, e.g. `en,ru,ja`                                                                                           | Comma-separated subtitle language codes.                                                                                                                                                         |
+| `-eS`, `--embed-subs`     | `False`         | —                                                                                                                                         | Embed subtitles into the video container (requires FFmpeg).                                                                                                                                      |
+| `-aS`, `--auto-subs`      | `False`         | —                                                                                                                                         | Include auto-generated subtitles (in addition to manually uploaded ones).                                                                                                                        |
+| `-y`, `--ytdlp-args`      | `None`          | Dict as a string, e.g. `'{"retries": 3}'`                                                                                                 | Extra yt-dlp options as a dict object. Merged last; `postprocessors` are extended, other keys override.                                                                                          |
 
 > **CPU Detection:** When parsing the `download` command, fm-dlp automatically detects the number of CPU cores on your system. The `--jobs` option is capped at this value to prevent overloading your system. If detection fails, a fallback value is used instead.
 
@@ -169,12 +169,14 @@ fm-dlp download <urls> [OPTIONS]
 
 **Video Container Details:**
 
-- **`mp4`** - Most compatible, uses `m4a` audio
-- **`mkv`** - Open format, uses `opus` audio
-- **`webm`** - Web optimized, uses `opus` audio
-- **`mov`** - Apple format, uses `m4a` audio
-- **`avi`** - Legacy Windows, uses `mp3` audio
-- **`flv`** - Flash video, uses `aac` audio
+- **`mp4`** — Most compatible container; widely supported by players, browsers, and devices.
+- **`mkv`** — Open, flexible container; supports many codecs and subtitle tracks.
+- **`webm`** — Web-optimized container; ideal for streaming and embedding in browsers.
+- **`mov`** — Apple QuickTime container; native for macOS/iOS ecosystems.
+- **`avi`** — Legacy Windows container; broad compatibility with older software.
+- **`flv`** — Legacy Flash video container; mainly for archival or legacy playback.
+
+> Container and audio codec are selected independently: if only `-cc`/`--container` is specified, the best available audio codec is chosen automatically for that container. Use `-c`/`--codec` to override it manually. When `-v`/`--only-video` is used, no audio track is downloaded at all, so `-c`/`--codec` and `-K`/`--kbps` have no effect.
 
 ---
 
