@@ -21,7 +21,7 @@ class OptionsBuilder:
         """Build a complete yt-dlp options dictionary for the download."""
         from ...config.path import PathManager
 
-        pm = PathManager(True, self.params.warnings, self.params.config_file)
+        pm = PathManager(True, False, self.params.config_file)
         path = Path(self.params.path or pm.get_path())
 
         q, w, j = (

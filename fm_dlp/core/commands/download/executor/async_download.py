@@ -25,11 +25,11 @@ class AsyncDownload:
         self.c = DownloadConfig(params)
         self.c.save_config()
 
-        self.applied = self.c.apply_config()
-        self._sync = SyncDownload(self.params, self.applied)
+        self.a = self.c.apply_config()
+        self._sync = SyncDownload(self.params, self.a)
 
-        urls = URLParser(params.url, self.applied["quiet"]).parse()
-        self._url_list = self._expand(urls) if self.applied["playlist"] else urls
+        urls = URLParser(params.url, self.a["quiet"]).parse()
+        self._url_list = self._expand(urls) if self.a["playlist"] else urls
 
     def _expand(self, urls: list[str]) -> list[str]:
         out: list[str] = []
@@ -46,7 +46,7 @@ class AsyncDownload:
     async def __aiter__(self):
         import asyncio
 
-        sem = asyncio.Semaphore(self.applied["jobs"])
+        sem = asyncio.Semaphore(self.a["jobs"])
 
         async def run(url: str):
             async with sem:

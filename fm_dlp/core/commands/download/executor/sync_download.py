@@ -1,7 +1,7 @@
 import asyncio
 from typing import Any
 
-from ....io import BOLD_YELLOW, echo, info, styled, success
+from ....io import BOLD_WHITE, echo, info, styled, success
 from ..options.builder import OptionsBuilder
 from ..params import DownloadParams
 
@@ -35,12 +35,13 @@ class SyncDownload:
 
     async def download_url(self, url: str) -> str | None:
         """Download a single URL with pre-checks and optional success message."""
+        BOLD_BLUE = "\033[1;34m"
         q = self.applied["quiet"]
         if self.applied["codec"] == "wav" and self.applied["metadata"]:
             self.applied["metadata"] = False
             info("WAV format doesn't support metadata embedding", q)
 
-        echo(f"{styled('Starting: ', BOLD_YELLOW)}{url}\n", q)
+        echo(f"{BOLD_BLUE}Starting: {styled(url, BOLD_WHITE)}\n", q)
         await asyncio.to_thread(self.sync_download, url)
 
         return f"\n{success(url, q, False)}"

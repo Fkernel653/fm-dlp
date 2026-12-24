@@ -17,17 +17,12 @@ def main():
         """Set up the root parser, global flags, and subparsers."""
         import argparse
 
-        from .. import __version__
-        from .parsers import (
-            create_config_parser,
-            create_download_parser,
-            create_search_parser,
-        )
-
         parser = argparse.ArgumentParser(
             prog="fm-dlp",
             description="CLI tool for searching YouTube/YTMusic and downloading audio/video from 1000+ sites",
         )
+        from .. import __version__
+
         parser.add_argument("-V", "--version", action="version", version=__version__)
         parser.add_argument(
             "--no-color",
@@ -36,6 +31,12 @@ def main():
         )
 
         subparsers = parser.add_subparsers(dest="command", required=True)
+
+        from .parsers import (
+            create_config_parser,
+            create_download_parser,
+            create_search_parser,
+        )
 
         create_config_parser(subparsers)
         create_search_parser(subparsers)
@@ -73,15 +74,11 @@ def main():
 
         elif a.command == "download":
             """Resolve path, then run the async downloader."""
-            from fm_dlp.core.commands.download.executor.async_download import (
-                run_downloader,
-            )
-            from fm_dlp.core.commands.download.params import DownloadParams
+            import shutil
+
             from fm_dlp.core.io import error, set_colors
 
             set_colors(color)
-
-            import shutil
 
             if not (a.ffmpeg_path or shutil.which("ffmpeg")):
                 error(
@@ -91,34 +88,39 @@ def main():
 
             import asyncio
 
+            from fm_dlp.core.commands.download.executor.async_download import (
+                run_downloader,
+            )
+            from fm_dlp.core.commands.download.params import DownloadParams
+
             asyncio.run(
                 run_downloader(
                     DownloadParams(
-                        url=a.url,
-                        codec=a.codec,
-                        container=a.container,
-                        kbps=a.kbps,
-                        quality=a.quality,
-                        jobs=a.jobs,
-                        quiet=a.quiet,
-                        warnings=a.warnings,
-                        metadata=a.metadata,
-                        keep=a.keep,
-                        save=a.save,
-                        use_config=a.use_config,
-                        path=a.path,
-                        ffmpeg_path=a.ffmpeg_path,
-                        config_file=a.config_file,
-                        only_video=a.only_video,
-                        playlist=a.playlist,
-                        cookies=a.cookies,
-                        remote=a.remote,
-                        subtitles=a.subtitles,
-                        subtitle_langs=a.subtitle_langs,
-                        embed_subs=a.embed_subs,
-                        auto_subs=a.auto_subs,
-                        color=color,
-                        ytdlp_args=a.ytdlp_args,
+                        a.url,
+                        a.codec,
+                        a.container,
+                        a.kbps,
+                        a.quality,
+                        a.jobs,
+                        a.quiet,
+                        a.warnings,
+                        a.metadata,
+                        a.keep,
+                        a.save,
+                        a.use_config,
+                        a.path,
+                        a.ffmpeg_path,
+                        a.config_file,
+                        a.only_video,
+                        a.playlist,
+                        a.cookies,
+                        a.remote,
+                        a.subtitles,
+                        a.subtitle_langs,
+                        a.embed_subs,
+                        a.auto_subs,
+                        color,
+                        a.ytdlp_args,
                     )
                 )
             )
