@@ -1,7 +1,7 @@
 import asyncio
 from typing import Any
 
-from ....io import BOLD_WHITE, echo, info, styled, success
+from ....io import echo, info, success
 from ..options.builder import OptionsBuilder
 from ..params import DownloadParams
 
@@ -41,7 +41,7 @@ class SyncDownload:
             self.applied["metadata"] = False
             info("WAV format doesn't support metadata embedding", q)
 
-        echo(f"{BOLD_BLUE}Starting: {styled(url, BOLD_WHITE)}\n", q)
+        echo(f"{BOLD_BLUE}Starting: {url}\n", q)
         await asyncio.to_thread(self.sync_download, url)
 
         return f"\n{success(url, q, False)}"
