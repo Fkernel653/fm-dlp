@@ -6,7 +6,7 @@ from .sync_download import SyncDownload
 
 class AsyncDownload:
     """
-    Async YouTube audio/video downloader built on top of yt-dlp.
+    Async audio/video downloader built on top of yt-dlp.
 
     Encapsulates the full download lifecycle: URL parsing, config resolution
     (including user-defined config), executor selection, concurrent task
