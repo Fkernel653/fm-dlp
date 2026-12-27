@@ -86,7 +86,7 @@ fm-dlp --no-color download "URL"
 Configure the default download directory path.
 
 ```bash
-fm-dlp config <path> [OPTIONS]
+fm-dlp config [PATH] [OPTIONS]
 ```
 
 | Option                | Default      | Description                                                                                                                               |
@@ -110,7 +110,7 @@ fm-dlp config <path> [OPTIONS]
 Search for music tracks, albums, or videos on YouTube/YTMusic.
 
 ```bash
-fm-dlp search <query> [OPTIONS]
+fm-dlp search [QUERY] [OPTIONS]
 ```
 
 | Option             | Default      | Description                                               |
@@ -129,7 +129,7 @@ fm-dlp search <query> [OPTIONS]
 Download audio or video content from supported platforms (YouTube, YTMusic, and 1000+ sites).
 
 ```bash
-fm-dlp download <urls> [OPTIONS]
+fm-dlp download [URL] [OPTIONS]
 ```
 
 | Option                    | Default         | Choices                                                                                                                                   | Description                                                                                                                                                                                      |
