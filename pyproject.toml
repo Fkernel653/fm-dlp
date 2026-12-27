@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "fm-dlp"
-version = "4.9.9.4.3.2"
+version = "4.9.9.5"
 description = "CLI tool for searching YouTube/YTMusic and downloading audio/video from 1000+ sites"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,14 +12,17 @@ license = "AGPL-3.0-or-later"
 authors = [{ name = "Fkernel653" }]
 keywords = [
     "cli",
+    "command-line",
+    "command-line-tool",
+    "command-line-interface",
     "youtube",
     "youtube-music",
     "ytmusic",
     "python",
+    "fm-dlp",
     "yt-dlp",
     "yt-dlp-wrapper",
     "ytmusicapi",
-    "fm-dlp",
     "ffmpeg",
     "agplv3",
     "agpl-3-0",
@@ -51,11 +54,7 @@ classifiers = [
     "Topic :: Utilities",
 ]
 
-dependencies = [
-    "yt-dlp",
-    "ytmusicapi",
-    "mutagen",
-]
+dependencies = ["yt-dlp", "ytmusicapi", "mutagen"]
 
 [dependency-groups]
 dev = ["uv", "ruff", "pyinstaller"]
@@ -69,7 +68,7 @@ Repository = "https://codeberg.org/Fkernel653/fm-dlp.git"
 Documentation = "https://codeberg.org/Fkernel653/fm-dlp#readme"
 
 [project.scripts]
-fm-dlp = "fm_dlp.cli:main"
+fm-dlp = "fm_dlp:main"
 
 [tool.uv.build-backend]
 module-root = ""
