@@ -19,7 +19,7 @@ Usage Examples:
 For more information, visit: https://codeberg.org/Fkernel653/fm-dlp
 """
 
-__version__ = "4.9.9.5"
+__version__ = "4.9.9.5.1"
 
 
 def main():
