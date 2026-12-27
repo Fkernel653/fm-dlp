@@ -1,13 +1,6 @@
-def create_search_parser(subparsers):
-    search_parser = subparsers.add_parser(
-        "search",
-        help="Search for music tracks or videos on YouTube/YTMusic",
-        description="Search for music tracks or videos on YouTube/YTMusic",
-    )
-    add_arg = search_parser.add_argument
-
-    add_arg("query", type=str, help="Search query string")
-    add_arg(
+def add_search_args(parser) -> None:
+    parser.add_arg("query", help="Search query string")
+    parser.add_arg(
         "-l",
         "--limit",
         type=int,
@@ -16,27 +9,31 @@ def create_search_parser(subparsers):
         metavar="1-100",
         help="Maximum number of results to return (default: 10)",
     )
-    add_arg(
+    parser.add_arg(
         "-v",
         "--yt-video",
-        action="store_true",
+        action=True,
+        default=False,
         help="Search for YouTube videos instead of music tracks",
     )
-    add_arg(
+    parser.add_arg(
         "-a",
         "--album",
-        action="store_true",
+        action=True,
+        default=False,
         help="Search for albums instead of individual tracks",
     )
-    add_arg(
+    parser.add_arg(
         "-r",
         "--raw",
-        action="store_true",
+        action=True,
+        default=False,
         help="Output results in raw format (Python dict representation)",
     )
-    add_arg(
+    parser.add_arg(
         "-u",
         "--only-url",
-        action="store_true",
+        action=True,
+        default=False,
         help="Output only the URLs without any formatting",
     )

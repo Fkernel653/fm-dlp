@@ -19,4 +19,29 @@ Usage Examples:
 For more information, visit: https://codeberg.org/Fkernel653/fm-dlp
 """
 
-__version__ = "4.9.9.4.3.2"
+__version__ = "4.9.9.5"
+
+
+def main():
+    """Main entry point for fm-dlp CLI."""
+    try:
+        from .cli.build import BuildCLI
+
+        cli = BuildCLI._build_cli()
+        parsed = cli.parse()
+
+        color = not parsed.get("no_color", False)
+        parsed["color"] = color
+
+        command = parsed.get("command")
+        if command is None:
+            cli._print_help()
+
+        BuildCLI.run(command, parsed)
+
+    except KeyboardInterrupt:
+        return
+    except ValueError as e:
+        from .core.io import error
+
+        error(str(e))

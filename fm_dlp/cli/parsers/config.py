@@ -1,32 +1,26 @@
-def create_config_parser(subparsers):
-    config_parser = subparsers.add_parser(
-        "config",
-        help="Configure the application settings",
-        description="Configure the application settings",
-    )
-    add_arg = config_parser.add_argument
-
-    add_arg(
+def add_config_args(parser) -> None:
+    parser.add_arg(
         "path",
-        type=str,
-        help="Default directory path where downloaded files will be saved. Use absolute path for best results (e.g., '/home/user/Music' or 'C:\\Music').",
+        help="Default directory path where downloaded files will be saved. "
+        "Use absolute path for best results (e.g., '/home/user/Music' or 'C:\\Music').",
     )
-    add_arg(
+    parser.add_arg(
         "-q",
         "--quiet",
-        action="store_true",
+        action=True,
+        default=False,
         help="Suppress output messages. Errors will still be shown.",
     )
-    add_arg(
+    parser.add_arg(
         "--no-warnings",
-        action="store_false",
+        action=False,
         dest="warnings",
+        default=True,
         help="Suppress warnings. Errors will still be shown.",
     )
-    add_arg(
+    parser.add_arg(
         "-C",
         "--config-file",
-        type=str,
         metavar="PATH",
         help="Path to a custom JSON config file. Overrides the platform-specific default.",
     )

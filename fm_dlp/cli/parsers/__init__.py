@@ -1,5 +1,5 @@
-from .config import create_config_parser
-from .download import create_download_parser
-from .search import create_search_parser
+from .config import add_config_args
+from .download import add_download_args
+from .search import add_search_args
 
-__all__ = ["create_config_parser", "create_download_parser", "create_search_parser"]
+__all__ = ["add_config_args", "add_download_args", "add_search_args"]
