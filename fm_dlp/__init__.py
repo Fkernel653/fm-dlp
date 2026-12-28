@@ -19,7 +19,7 @@ Usage Examples:
 For more information, visit: https://codeberg.org/Fkernel653/fm-dlp
 """
 
-__version__ = "4.9.9.5.2"
+__version__ = "4.9.9.5.3"
 
 
 def main():
@@ -28,19 +28,20 @@ def main():
         from .cli.build import BuildCLI
 
         cli = BuildCLI()
-
-        root = cli.root
-        parsed = root.parse()
-
-        command = parsed.get("command")
+        command = cli.args["command"]
         if command is None:
-            root._print_help()
+            cli.root._print_help()
 
-        cli.run(command, parsed)
+        cli.run(command)
 
     except KeyboardInterrupt:
         return
     except ValueError as e:
-        from .core.io import error
+        import sys
+
+        from .core.io import error, set_colors
+
+        if "--no-color" in sys.argv[1:]:
+            set_colors(False)
 
         error(str(e))

@@ -3,7 +3,7 @@
 import sys
 from typing import Any
 
-from ..core.io import echo
+from ..core.io import echo, set_colors
 
 
 class CLI:
@@ -18,7 +18,7 @@ class CLI:
         self.add_arg(
             "-V", "--version", action=True, dest="version", help="Print version"
         )
-        self.add_arg("--no-color", action=True, help="Disable colors globally")
+        self.add_arg("--no-color", action=True, help="Disable colors")
 
     def add_arg(
         self,
@@ -78,7 +78,13 @@ class CLI:
             if tok in self._subparsers:
                 sub = self._subparsers[tok]
                 self._result["command"] = tok
-                self._result.update(sub.parse(argv[i + 1 :]))
+                sub_result = sub.parse(argv[i + 1 :])
+
+                root_nc = self._result["no_color"]
+                sub_nc = sub_result["no_color"]
+                merged = {k: v for k, v in sub_result.items() if k != "no_color"}
+                self._result.update(merged)
+                self._result["no_color"] = bool(root_nc) or bool(sub_nc)
                 return self._result
 
             if tok.startswith("-"):
@@ -127,14 +133,20 @@ class CLI:
             )
         return val
 
+    def _apply_color_from_argv(self):
+        if "--no-color" in sys.argv[1:]:
+            set_colors(False)
+
     def _print_help(self):
         from .help import Help
 
+        self._apply_color_from_argv()
         echo(Help(self).render())
         sys.exit(0)
 
     def _print_version(self):
         from .. import __version__
 
+        self._apply_color_from_argv()
         echo(__version__)
         sys.exit(0)

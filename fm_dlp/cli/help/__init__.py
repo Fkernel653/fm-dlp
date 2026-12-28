@@ -2,6 +2,8 @@
 
 from ._style import align_rows, build_usage, cyan, flag_row, green, usage
 
+GLOBAL_DESTS = ("help", "version", "no_color")
+
 
 class Help:
     def __init__(self, cli):
@@ -13,37 +15,41 @@ class Help:
         lines += [usage(c.prog, build_usage(c)), ""]
 
         if c._subparsers:
-            lines.append(green("Commands:"))
-            lines.extend(self._commands())
-            lines.append("")
+            self._section(lines, "Commands:", self._commands(), indent="    ")
 
-        positionals = self._positionals()
+        positionals = [
+            flag_row(s) for s in c._args if not s["flags"][0].startswith("-")
+        ]
         if positionals:
-            lines.append(green("Arguments:"))
-            lines.extend(align_rows(positionals))
-            lines.append("")
+            self._section(lines, "Arguments:", positionals)
 
-        lines.append(green("Options:"))
-        lines.extend(align_rows(self._options()))
+        local, global_ = self._options()
+        if local:
+            self._section(lines, "Options:", local)
+        if global_:
+            self._section(lines, "Global Options:", global_)
+
         return "\n".join(lines)
 
-    def _commands(self) -> list[str]:
-        cmds = [
-            (cyan(n), (s.description or "").strip())
-            for n, s in self.cli._subparsers.items()
-        ]
-        return align_rows(cmds, indent="    ")
+    @staticmethod
+    def _section(
+        lines: list[str],
+        title: str,
+        rows: list[tuple[str, str]],
+        indent: str = "  ",
+    ) -> None:
+        lines.append(green(title))
+        lines.extend(align_rows(rows, indent=indent))
+        lines.append("")
 
-    def _positionals(self) -> list[tuple[str, str]]:
+    def _commands(self) -> list[tuple[str, str]]:
         return [
-            flag_row(s) for s in self.cli._args if not s["flags"][0].startswith("-")
+            (cyan(name), (sub.description or "").strip())
+            for name, sub in self.cli._subparsers.items()
         ]
 
-    def _options(self) -> list[tuple[str, str]]:
-        help_ = [s for s in self.cli._args if s["dest"] in ("help", "version")]
-        rest = [
-            s
-            for s in self.cli._args
-            if s["flags"][0].startswith("-") and s["dest"] not in ("help", "version")
-        ]
-        return [flag_row(s) for s in help_ + rest]
+    def _options(self) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+        flags = [s for s in self.cli._args if s["flags"][0].startswith("-")]
+        local = [flag_row(s) for s in flags if s["dest"] not in GLOBAL_DESTS]
+        global_ = [flag_row(s) for s in flags if s["dest"] in GLOBAL_DESTS]
+        return local, global_

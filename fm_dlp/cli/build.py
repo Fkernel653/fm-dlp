@@ -1,3 +1,4 @@
+from ..core.io import echo, error, set_colors
 from .cli import CLI
 from .parsers import add_config_args, add_download_args, add_search_args
 
@@ -23,14 +24,16 @@ class BuildCLI:
         )
         add_download_args(download)
 
-    @staticmethod
-    def run(command: str, a) -> None:
-        """Dispatch parsed args to the appropriate command handler."""
-        from fm_dlp.core.io import echo, error, set_colors
+        self.args = self.root.parse()
 
+        set_colors(not self.args.get("no_color", False))
+
+    def run(self, command: str) -> None:
+        """Dispatch parsed args to the appropriate command handler."""
+
+        a = self.args
         color = not a["no_color"]
 
-        set_colors(color)
         if command == "config":
             from fm_dlp.core.commands.config.path import PathManager
 
