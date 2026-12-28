@@ -71,7 +71,20 @@ class CLI:
             tok = argv[i]
 
             if tok in ("-h", "--help"):
+                rest = argv[i + 1 :]
+                sub_name = next(
+                    (
+                        t
+                        for t in rest
+                        if not t.startswith("-") and t in self._subparsers
+                    ),
+                    None,
+                )
+                if sub_name is not None:
+                    self._apply_color_from_argv()
+                    self._subparsers[sub_name]._print_help()
                 self._print_help()
+
             if tok in ("-V", "--version"):
                 self._print_version()
 
