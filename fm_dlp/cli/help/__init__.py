@@ -1,6 +1,6 @@
 """Help rendering for the fm-dlp CLI."""
 
-from ._style import align_rows, build_usage, cyan, flag_row, section, usage
+from ._style import align_rows, build_usage, cyan, flag_row, green, usage
 
 
 class Help:
@@ -13,17 +13,17 @@ class Help:
         lines += [usage(c.prog, build_usage(c)), ""]
 
         if c._subparsers:
-            lines.append(section("Commands:"))
+            lines.append(green("Commands:"))
             lines.extend(self._commands())
             lines.append("")
 
         positionals = self._positionals()
         if positionals:
-            lines.append(section("Arguments:"))
+            lines.append(green("Arguments:"))
             lines.extend(align_rows(positionals))
             lines.append("")
 
-        lines.append(section("Options:"))
+        lines.append(green("Options:"))
         lines.extend(align_rows(self._options()))
         return "\n".join(lines)
 

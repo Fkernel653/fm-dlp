@@ -9,15 +9,14 @@ _ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 cyan = lambda t: styled(t, BOLD_CYAN)
 cyan_plain = lambda t: styled(t, CYAN)
-green = lambda t: styled(t, BOLD_GREEN)
 
 
 def usage(prog: str, body: str) -> str:
     return f"{green('Usage:')} {cyan(prog)} {cyan_plain(body)}"
 
 
-def section(title: str) -> str:
-    return green(title)
+def green(text: str) -> str:
+    return styled(text, BOLD_GREEN)
 
 
 def flag(short: str, long: str, metavar: str | None = None) -> str:

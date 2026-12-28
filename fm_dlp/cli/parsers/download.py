@@ -15,23 +15,23 @@ def add_download_args(parser) -> None:
         help="Single URL or comma/space-separated list of URLs. Can also be a path "
         "to a text file containing URLs (one per line).",
     )
-    parser.add_arg("-c", "--codec", choices=AUDIO_CODECS, help="Audio codec.")
+    parser.add_arg("-c", "--codec", choices=AUDIO_CODECS, help="Audio codec")
     parser.add_arg(
-        "-cc", "--container", choices=VIDEO_CONTAINERS, help="Video container."
+        "-cc", "--container", choices=VIDEO_CONTAINERS, help="Video container"
     )
     parser.add_arg(
         "-K",
         "--kbps",
         type=int,
         choices=(64, 128, 192, 256, 320),
-        help="Audio bitrate in kbps.",
+        help="Audio bitrate in kbps",
     )
     parser.add_arg(
         "-Q",
         "--quality",
         metavar="QUALITY",
         help="Video quality preset: best, worst, 2160p, 1440p, 1080p, 720p, 480p, 360p, "
-        "240p, 144p, or custom height (e.g., 720).",
+        "240p, 144p, or custom height (e.g., 720)",
     )
     parser.add_arg(
         "-j",
@@ -47,28 +47,28 @@ def add_download_args(parser) -> None:
         "--quiet",
         action=True,
         default=False,
-        help="Suppress yt-dlp output messages. Errors will still be shown.",
+        help="Suppress yt-dlp output messages. Errors will still be shown",
     )
     parser.add_arg(
         "--no-warnings",
         action=False,
         dest="warnings",
         default=True,
-        help="Suppress yt-dlp warnings. Errors will still be shown.",
+        help="Suppress yt-dlp warnings. Errors will still be shown",
     )
     parser.add_arg(
         "--no-metadata",
         action=False,
         dest="metadata",
         default=True,
-        help="Disable embedding metadata (title, artist, album) and thumbnail into audio files.",
+        help="Disable embedding metadata (title, artist, album) and thumbnail into audio files",
     )
     parser.add_arg(
         "-k",
         "--keep",
         action=True,
         default=False,
-        help="Keep the original downloaded file after conversion/post-processing.",
+        help="Keep the original downloaded file after conversion/post-processing",
     )
     parser.add_arg(
         "-s",
@@ -82,86 +82,86 @@ def add_download_args(parser) -> None:
         "--use-config",
         action=True,
         default=False,
-        help="Use saved parameters from config file as defaults.",
+        help="Use saved parameters from config file as defaults",
     )
     parser.add_arg(
         "-p",
         "--path",
         metavar="PATH",
-        help="Custom download directory path. Uses configured default if not specified.",
+        help="Custom download directory path. Uses configured default if not specified",
     )
     parser.add_arg(
         "-fp",
         "--ffmpeg-path",
         metavar="PATH",
         help="Path to ffmpeg binary or directory containing ffmpeg. Passed to yt-dlp as "
-        "ffmpeg_location. If omitted, yt-dlp searches PATH.",
+        "ffmpeg_location. If omitted, yt-dlp searches PATH",
     )
     parser.add_arg(
         "-C",
         "--config-file",
         metavar="PATH",
-        help="Path to a custom JSON config file. Overrides the platform-specific default.",
+        help="Path to a custom JSON config file. Overrides the platform-specific default",
     )
     parser.add_arg(
         "-v",
         "--only-video",
         action=True,
         default=False,
-        help="Download a video file without audio track (video-only).",
+        help="Download a video file without audio track (video-only)",
     )
     parser.add_arg(
         "-P",
         "--playlist",
         action=True,
         default=False,
-        help="Expand playlist URLs into individual videos before downloading.",
+        help="Expand playlist URLs into individual videos before downloading",
     )
     parser.add_arg(
         "--cookies",
         metavar="BROWSER or PATH",
         help="Path to cookies file (e.g., 'cookies.txt') for authenticated downloads, "
         "or browser name ('brave', 'chrome', 'chromium', 'edge', 'opera', 'vivaldi', "
-        "'whale', 'firefox', 'safari') to extract cookies from browser.",
+        "'whale', 'firefox', 'safari') to extract cookies from browser",
     )
     parser.add_arg(
         "-r",
         "--remote",
         choices=("github", "npm"),
         help="Download external JavaScript components for bypassing anti-bot protections. "
-        "'github' - download from yt-dlp GitHub repository, 'npm' - download from NPM package registry.",
+        "'github' - download from yt-dlp GitHub repository, 'npm' - download from NPM package registry",
     )
     parser.add_arg(
         "-S",
         "--subtitles",
         action=True,
         default=False,
-        help="Download subtitles for the video. Use -Sl/--subtitle-langs to specify languages.",
+        help="Download subtitles for the video. Use -Sl/--subtitle-langs to specify languages",
     )
     parser.add_arg(
         "-Sl",
         "--subtitle-langs",
         metavar="LANGS",
-        help="Comma-separated subtitle language codes, e.g. 'en,ru,ja'.",
+        help="Comma-separated subtitle language codes, e.g. 'en,ru,ja'",
     )
     parser.add_arg(
         "-eS",
         "--embed-subs",
         action=True,
         default=False,
-        help="Embed subtitles into the video container (requires FFmpeg).",
+        help="Embed subtitles into the video container (requires FFmpeg)",
     )
     parser.add_arg(
         "-aS",
         "--auto-subs",
         action=True,
         default=False,
-        help="Include auto-generated subtitles (in addition to manually uploaded ones).",
+        help="Include auto-generated subtitles (in addition to manually uploaded ones)",
     )
     parser.add_arg(
         "-y",
         "--ytdlp-args",
         metavar="dict as a str",
         help="Extra yt-dlp options as a dict object. Merged last; 'postprocessors' are "
-        "extended, other keys override.",
+        "extended, other keys override",
     )

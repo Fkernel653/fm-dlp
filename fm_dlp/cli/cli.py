@@ -18,6 +18,7 @@ class CLI:
         self.add_arg(
             "-V", "--version", action=True, dest="version", help="Print version"
         )
+        self.add_arg("--no-color", action=True, help="Disable colors globally")
 
     def add_arg(
         self,

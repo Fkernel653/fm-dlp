@@ -1,45 +1,44 @@
-class BuildCLI:
-    @classmethod
-    def _build_cli(cls):
-        """Build the root CLI and register subcommands."""
-        from .cli import CLI
-        from .parsers import add_config_args, add_download_args, add_search_args
+from .cli import CLI
+from .parsers import add_config_args, add_download_args, add_search_args
 
-        root = CLI(
+
+class BuildCLI:
+    def __init__(self):
+        """Build the root CLI and register subcommands."""
+        self.root = CLI(
             prog="fm-dlp",
             description="CLI tool for searching YouTube/YTMusic and downloading audio/video from 1000+ sites",
         )
 
-        search = root.add_subparser(
+        search = self.root.add_subparser(
             "search", "Search for music tracks or videos on YouTube/YTMusic"
         )
         add_search_args(search)
 
-        config = root.add_subparser("config", "Configure the application settings")
+        config = self.root.add_subparser("config", "Configure the application settings")
         add_config_args(config)
 
-        download = root.add_subparser(
+        download = self.root.add_subparser(
             "download", "Download audio or video content from supported platforms"
         )
         add_download_args(download)
 
-        return root
-
-    @classmethod
-    def run(cls, command: str, a) -> None:
+    @staticmethod
+    def run(command: str, a) -> None:
         """Dispatch parsed args to the appropriate command handler."""
+        from fm_dlp.core.io import echo, error, set_colors
+
+        color = not a["no_color"]
+
+        set_colors(color)
         if command == "config":
             from fm_dlp.core.commands.config.path import PathManager
-            from fm_dlp.core.io import set_colors
 
-            set_colors(a["color"])
             PathManager(a["quiet"], a["warnings"], a["config_file"]).set_path(a["path"])
 
         elif command == "search":
             from fm_dlp.core.commands.search.executor import Search
-            from fm_dlp.core.io import echo, set_colors
 
-            set_colors(a["color"])
             for result in Search(
                 a["query"],
                 a["limit"],
@@ -47,16 +46,12 @@ class BuildCLI:
                 a["album"],
                 a["raw"],
                 a["only_url"],
-                a["color"],
+                color,
             ).search():
                 echo(result)
 
         elif command == "download":
             import shutil
-
-            from fm_dlp.core.io import error, set_colors
-
-            set_colors(a["color"])
 
             if not (a["ffmpeg_path"] or shutil.which("ffmpeg")):
                 error(
@@ -97,7 +92,7 @@ class BuildCLI:
                         a["subtitle_langs"],
                         a["embed_subs"],
                         a["auto_subs"],
-                        a["color"],
+                        color,
                         a["ytdlp_args"],
                     )
                 )
