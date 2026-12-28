@@ -15,17 +15,14 @@ jobs:
       - name: Push tag to Codeberg
         env:
           CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
-          CODEBERG_USERNAME: ${{ secrets.CODEBERG_USERNAME }}
-          CODEBERG_REPO: ${{ secrets.CODEBERG_REPO }}
         run: |
           set -euo pipefail
 
           TAG_NAME="${GITHUB_REF#refs/tags/}"
-          echo "Syncing tag: $TAG_NAME"
 
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-          git remote add codeberg "https://${CODEBERG_USERNAME}:${CODEBERG_TOKEN}@codeberg.org/${CODEBERG_USERNAME}/${CODEBERG_REPO}.git"
+          git remote add codeberg "https://Fkernel653:${CODEBERG_TOKEN}@codeberg.org/Fkernel653/fm-dlp.git"
 
           git push codeberg "refs/tags/${TAG_NAME}"
