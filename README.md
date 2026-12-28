@@ -36,7 +36,6 @@ So **fm-dlp** = _FuckMusic downloader powered by yt-dlp_.
   - [Search Examples](#search-examples)
   - [Basic Download](#basic-download)
 - [Search Output Examples](#search-output-examples)
-  - [Format Elements](#format-elements)
 - [License & Acknowledgments](#license--acknowledgments)
 
 ---
@@ -332,20 +331,6 @@ Examples of formatting search results from different sources. Click each example
 ```
 
 </details>
-
----
-
-### Format Elements
-
-| Element            | Description                               |
-| ------------------ | ----------------------------------------- |
-| `N.`               | Sequential number of search result        |
-| `Title`            | Track, album, or video title              |
-| `Artist`           | Artist or channel name                    |
-| `├─└─│`            | Tree branch characters                    |
-| `Views │ Duration` | View count and length (MM:SS or HH:MM:SS) |
-| `URL`              | Direct link to content                    |
-| `───`              | Visual separator line                     |
 
 ---
 
