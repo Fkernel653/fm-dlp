@@ -19,7 +19,7 @@ So **fm-dlp** = _FuckMusic downloader powered by yt-dlp_.
 ### Development Status
 
 > [!IMPORTANT]
-> Until version 5, this project will be written with the help of AI — [DeepSeek](https://www.deepseek.com/). The author does not want to spend time improving this <u>Python</u> project. Version 5 will be a complete rewrite in **Rust** — see [fm-dlp-core-rs](https://codeberg.org/Fkernel653/fm-dlp-core-rs) or [fm-dlp-core-rs (GitHub mirror)](https://github.com/Fkernel653/fm-dlp-core-rs).
+> Until version 5, this project will be written with the help of AI — [DeepSeek](https://www.deepseek.com/). The author does not want to spend time improving this <u>Python</u> project. Version 5 will be a complete rewrite in **Rust** — see [fm-dlp-core-rs](https://github.com/Fkernel653/fm-dlp-core-rs) or [fm-dlp-core-rs (Codeberg mirror)](https://codeberg.org/Fkernel653/fm-dlp-core-rs).
 
 ---
 
@@ -344,6 +344,6 @@ Examples of formatting search results from different sources. Click each example
 | [mutagen](https://github.com/quodlibet/mutagen)     | Audio metadata handling      | [GPL-2.0-or-later](https://github.com/quodlibet/mutagen/blob/main/COPYING) |
 | [ytmusicapi](https://github.com/sigma67/ytmusicapi) | Unofficial YouTube Music API | [MIT](https://github.com/sigma67/ytmusicapi/blob/main/LICENSE)             |
 
-**Author:** Fkernel653 — [Codeberg](https://codeberg.org/Fkernel653) • [GitHub](https://github.com/Fkernel653)
+**Author:** Fkernel653 — [GitHub](https://github.com/Fkernel653) • [Codeberg](https://codeberg.org/Fkernel653)
 
-**Project:** [Codeberg](https://codeberg.org/Fkernel653/fm-dlp.git) • [GitHub](https://github.com/Fkernel653/fm-dlp.git) • [PyPI](https://pypi.org/project/fm-dlp)
+**Project:** [GitHub](https://github.com/Fkernel653/fm-dlp.git) • [Codeberg](https://codeberg.org/Fkernel653/fm-dlp.git) • [PyPI](https://pypi.org/project/fm-dlp)
