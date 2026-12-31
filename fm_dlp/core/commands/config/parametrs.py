@@ -7,6 +7,7 @@ from .manager import PARAM_KEY, ConfigManager
 _FIELDS = (
     "codec",
     "container",
+    "video_codec",
     "kbps",
     "quality",
     "jobs",
@@ -21,8 +22,8 @@ _FIELDS = (
     "remote",
     "subtitles",
     "subtitle_langs",
-    "embed_subs",
     "auto_subs",
+    "convert",
     "ytdlp_args",
 )
 
