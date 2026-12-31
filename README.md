@@ -35,7 +35,6 @@ So **fm-dlp** = _FuckMusic downloader powered by yt-dlp_.
 - [Examples](#examples)
   - [Search Examples](#search-examples)
   - [Basic Download](#basic-download)
-- [Search Output Examples](#search-output-examples)
 - [License & Acknowledgments](#license--acknowledgments)
 
 ---
@@ -134,14 +133,16 @@ fm-dlp download [URL] [OPTIONS]
 | Option                    | Default         | Choices                                                                                                                                   | Description                                                                                                                                                                                      |
 | ------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `url`                     | **Required**    | —                                                                                                                                         | Single URL or comma/space-separated list of URLs. Can also be a path to a text file containing URLs (one per line).                                                                              |
-| `-c`, `--codec`           | `None`          | `mp3`, `aac`, `flac`, `m4a`, `opus`, `vorbis`, `wav`, `alac`                                                                              | Audio codec.                                                                                                                                                                                     |
+| `-ac`, `--codec`          | `None`          | `mp3`, `aac`, `flac`, `m4a`, `opus`, `vorbis`, `wav`, `alac`                                                                              | Audio codec.                                                                                                                                                                                     |
 | `-cc`, `--container`      | `None`          | `mp4`, `mov`, `mkv`, `webm`, `avi`, `flv`                                                                                                 | Video container.                                                                                                                                                                                 |
+| `-vc`, `--video-codec`    | `None`          | —                                                                                                                                         | Video codec. Use `-F`/`--list-formats` to see the available video codecs for a URL before choosing one.                                                                                          |
 | `-K`, `--kbps`            | `None`          | `64`, `128`, `192`, `256`, `320`                                                                                                          | Audio bitrate in kbps. Higher bitrate = better quality but larger file size.                                                                                                                     |
 | `-Q`, `--quality`         | `None`          | `best`, `worst`, `2160p`, `1440p`, `1080p`, `720p`, `480p`, `360p`, `240p`, `144p`, or custom height (e.g., `720`)                        | Video quality preset.                                                                                                                                                                            |
 | `-j`, `--jobs`            | `min(5, cpu)`   | `1` … `cpu_count` (e.g. `1-8` on an 8-core machine)                                                                                       | Maximum number of concurrent downloads. Increase for faster batch downloads. Capped at the detected number of CPU cores.                                                                         |
 | `-q`, `--quiet`           | `False`         | —                                                                                                                                         | Suppress yt-dlp output messages. Errors will still be shown.                                                                                                                                     |
 | `--no-warnings`           | `False`         | —                                                                                                                                         | Suppress yt-dlp warnings. Errors will still be shown.                                                                                                                                            |
 | `--no-metadata`           | `False`         | —                                                                                                                                         | Disable embedding metadata (title, artist, album) and thumbnail into audio files.                                                                                                                |
+| `-F`, `--list-formats`    | `False`         | —                                                                                                                                         | View available audio/video formats (without download).                                                                                                                                           |
 | `-k`, `--keep`            | `False`         | —                                                                                                                                         | Keep the original downloaded file after conversion/post-processing. Useful when you want to retain both the original and converted versions.                                                     |
 | `-s`, `--save`            | `False`         | —                                                                                                                                         | Saving settings (except URL).                                                                                                                                                                    |
 | `-u`, `--use-config`      | `False`         | —                                                                                                                                         | Use saved parameters from config file as defaults.                                                                                                                                               |
@@ -153,12 +154,11 @@ fm-dlp download [URL] [OPTIONS]
 | `--cookies`               | `None`          | `brave`, `chrome`, `chromium`, `edge`, `opera`, `vivaldi`, `whale`, `firefox`, `safari`, or a path to a cookies file (e.g. `cookies.txt`) | Path to cookies file for authenticated downloads, or browser name to extract cookies from browser.                                                                                               |
 | `-r`, `--remote`          | `None`          | `github`, `npm`                                                                                                                           | Download external JavaScript components for bypassing anti-bot protections (e.g., JS challenges). `github` — download from yt-dlp GitHub repository, `npm` — download from NPM package registry. |
 | `-S`, `--subtitles`       | `False`         | —                                                                                                                                         | Download subtitles for the video. Use `--subtitle-langs` to specify languages.                                                                                                                   |
-| `-Sl`, `--subtitle-langs` | `None`          | Comma-separated language codes, e.g. `en,ru,ja`                                                                                           | Comma-separated subtitle language codes.                                                                                                                                                         |
-| `-eS`, `--embed-subs`     | `False`         | —                                                                                                                                         | Embed subtitles into the video container (requires FFmpeg).                                                                                                                                      |
+| `-Sl`, `--subtitle-langs` | `None`          | Comma-separated language codes, e.g. `en,ru,ja`                                                                                           | Comma-separated subtitle language codes.                                                                                                                                                         |     |
 | `-aS`, `--auto-subs`      | `False`         | —                                                                                                                                         | Include auto-generated subtitles (in addition to manually uploaded ones).                                                                                                                        |
 | `-y`, `--ytdlp-args`      | `None`          | Dict as a string, e.g. `'{"retries": 3}'`                                                                                                 | Extra yt-dlp options as a dict object. Merged last; `postprocessors` are extended, other keys override.                                                                                          |
 
-> **CPU Detection:** When parsing the `download` command, fm-dlp automatically detects the number of CPU cores on your system. The `--jobs` option is capped at this value to prevent overloading your system. If detection fails, a fallback value is used instead.
+> **CPU Detection:** When parsing the `download` command, fm-dlp automatically detects the number of CPU cores on your system. The `-j`/`--jobs` option is capped at this value to prevent overloading your system. If detection fails, a fallback value is used instead.
 
 **Audio Codec Details:**
 
@@ -175,7 +175,9 @@ fm-dlp download [URL] [OPTIONS]
 - **`avi`** — Legacy Windows container; broad compatibility with older software.
 - **`flv`** — Legacy Flash video container; mainly for archival or legacy playback.
 
-> Container and audio codec are selected independently: if only `-cc`/`--container` is specified, the best available audio codec is chosen automatically for that container. Use `-c`/`--codec` to override it manually. When `-v`/`--only-video` is used, no audio track is downloaded at all, so `-c`/`--codec` and `-K`/`--kbps` have no effect.
+> **Video codec selection:** Use `-F`/`--list-formats` to view the available video codecs for a given URL, then pass the desired one via `-vc`/`--video-codec`.
+
+> Container and audio codec are selected independently: if only `-cc`/`--container` is specified, the best available audio codec is chosen automatically for that container. Use `-ac`/`--codec` to override it manually. When `-v`/`--only-video` is used, no audio track is downloaded at all, so `-ac`/`--codec` and `-K`/`--kbps` have no effect.
 
 ---
 
@@ -197,79 +199,8 @@ fm-dlp search "Somewhere in the Distance, Somewhere Toward the Mountains" --albu
 fm-dlp search "Andrey Kurpatov" --yt-video
 ```
 
-</details>
-
 <details>
-<summary>Basic Download</summary>
-
-Download a track from YouTube Music:
-
-```bash
-fm-dlp download https://music.youtube.com/watch?v=DVDiOMoW0wU
-```
-
-**With custom settings:**
-
-```bash
-# High-quality MP3 with metadata (long flags)
-fm-dlp download "URL" --kbps 320 --codec mp3
-
-# 1080p MP4 video (short flags)
-fm-dlp download "URL" -Q 1080p -cc mp4
-
-# Batch download from file (mixed)
-fm-dlp download urls.txt -j 3 --keep
-
-# Use saved config and browser cookies (mixed)
-fm-dlp download "URL" -u --cookies chrome
-
-# Download subtitles and embed them (short flags)
-fm-dlp download "URL" -S -Sl "en,ru" -eS
-
-# Video-only download in 720p (long flags)
-fm-dlp download "URL" --only-video --quality 720p --container mkv
-
-# Audio with custom ffmpeg path and no metadata (mixed)
-fm-dlp download "URL" -c flac -K 256 --no-metadata -fp /usr/bin/ffmpeg
-
-# Playlist expansion with extra yt-dlp args (mixed)
-fm-dlp download "URL" -P -y '{"retries": 3}'
-```
-
-<details>
-<summary>Example Output</summary>
-
-```text
-Starting: https://music.youtube.com/watch?v=DVDiOMoW0wU
-
-[youtube] Extracting URL: https://music.youtube.com/watch?v=DVDiOMoW0wU
-[youtube] DVDiOMoW0wU: Downloading webpage
-[youtube] DVDiOMoW0wU: Downloading tv samsung client config
-[youtube] DVDiOMoW0wU: Downloading player 1ba5f3ca-tcl
-[youtube] DVDiOMoW0wU: Downloading tv samsung player API JSON
-[youtube] DVDiOMoW0wU: Downloading visionos player API JSON
-[youtube] [jsc:deno] Solving JS challenges using deno
-[youtube] DVDiOMoW0wU: Downloading m3u8 information
-[info] DVDiOMoW0wU: Downloading 1 format(s): 616+251
-[hlsnative] Downloading m3u8 manifest
-[hlsnative] Total fragments: 25
-[download] Destination: /home/user/A Dream.f616.mp4
-[download] 100% of   10.71MiB in 00:00:01 at 7.88MiB/s
-[download] Destination: /home/user/A Dream.f251.webm
-[download] 100% of    2.55MiB in 00:00:00 at 11.55MiB/s
-[Merger] Merging formats into "/home/user/A Dream.webm"
-Deleting original file /home/user/A Dream.f616.mp4 (pass -k to keep)
-Deleting original file /home/user/A Dream.f251.webm (pass -k to keep)
-
-Success: https://music.youtube.com/watch?v=DVDiOMoW0wU
-```
-
-</details>
-</details>
-
----
-
-## Search Output Examples
+<summary>Output Examples</summary>
 
 Examples of formatting search results from different sources. Click each example to expand.
 
@@ -317,10 +248,10 @@ Examples of formatting search results from different sources. Click each example
 <summary>YouTube (Video)</summary>
 
 ```
-    1. flatsound | a dream
-        ├─ flatsound
-        ├─ 970,989 │ 2:51
-        └─ https://youtu.be/GMY8w08VEM0
+    1. "Willpower" is destroying you
+        ├─ Андрей Курпатов
+        ├─ 296,703 │ 1:00:36
+        └─ https://youtu.be/eil72OpKoks
            ──────────────────────────────────────────────────
 
     N. Title
@@ -330,6 +261,78 @@ Examples of formatting search results from different sources. Click each example
            ──────────────────────────────────────────────────
 ```
 
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary>Basic Download</summary>
+
+Download a track from YouTube Music:
+
+```bash
+fm-dlp download https://music.youtube.com/watch?v=DVDiOMoW0wU
+```
+
+**With custom settings:**
+
+```bash
+# High-quality MP3 with metadata (long flags)
+fm-dlp download "URL" --kbps 320 --codec mp3
+
+# 1080p MP4 video (short flags)
+fm-dlp download "URL" -Q 1080p -cc mp4
+
+# Batch download from file (mixed)
+fm-dlp download urls.txt -j 3 --keep
+
+# Use saved config and browser cookies (mixed)
+fm-dlp download "URL" -u --cookies chrome
+
+# Download subtitles and embed them (short flags)
+fm-dlp download "URL" -S -Sl "en,ru"
+
+# Video-only download in 720p (long flags)
+fm-dlp download "URL" --only-video --quality 720p --container mkv
+
+# Audio with custom ffmpeg path and no metadata (mixed)
+fm-dlp download "URL" -c flac -K 256 --no-metadata -fp /usr/bin/ffmpeg
+
+# Playlist expansion with extra yt-dlp args (mixed)
+fm-dlp download "URL" -P -y '{"retries": 3}'
+```
+
+<details>
+<summary>Example Output</summary>
+
+```text
+Starting: https://music.youtube.com/watch?v=DVDiOMoW0wU
+
+[youtube] Extracting URL: https://music.youtube.com/watch?v=DVDiOMoW0wU
+[youtube] DVDiOMoW0wU: Downloading webpage
+[youtube] DVDiOMoW0wU: Downloading tv samsung client config
+[youtube] DVDiOMoW0wU: Downloading player 1ba5f3ca-tcl
+[youtube] DVDiOMoW0wU: Downloading tv samsung player API JSON
+[youtube] DVDiOMoW0wU: Downloading visionos player API JSON
+[youtube] [jsc:deno] Solving JS challenges using deno
+[youtube] DVDiOMoW0wU: Downloading m3u8 information
+[info] DVDiOMoW0wU: Downloading 1 format(s): 616+251
+[hlsnative] Downloading m3u8 manifest
+[hlsnative] Total fragments: 25
+[download] Destination: /home/user/A Dream.f616.mp4
+[download] 100% of   10.71MiB in 00:00:01 at 7.88MiB/s
+[download] Destination: /home/user/A Dream.f251.webm
+[download] 100% of    2.55MiB in 00:00:00 at 11.55MiB/s
+[Merger] Merging formats into "/home/user/A Dream.webm"
+Deleting original file /home/user/A Dream.f616.mp4 (pass -k to keep)
+Deleting original file /home/user/A Dream.f251.webm (pass -k to keep)
+
+Success: https://music.youtube.com/watch?v=DVDiOMoW0wU
+```
+
+</details>
 </details>
 
 ---
