@@ -47,6 +47,9 @@ class OptionsBuilder:
             "keepvideo": self.applied["keep"],
         }
 
+        if lf := self.applied["list_formats"]:
+            opts["listformats"] = lf
+
         if fp := self.applied["ffmpeg_path"]:
             opts["ffmpeg_location"] = fp
 
