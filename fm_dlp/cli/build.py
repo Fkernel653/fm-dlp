@@ -20,7 +20,7 @@ class BuildCLI:
         add_config_args(config)
 
         download = self.root.add_subparser(
-            "download", "Download audio or video content from supported platforms"
+            "download", "Download audio/video content from supported platforms"
         )
         add_download_args(download)
 
@@ -75,12 +75,14 @@ class BuildCLI:
                         a["url"],
                         a["codec"],
                         a["container"],
+                        a["video_codec"],
                         a["kbps"],
                         a["quality"],
                         a["jobs"],
                         a["quiet"],
                         a["warnings"],
                         a["metadata"],
+                        a["list_formats"],
                         a["keep"],
                         a["save"],
                         a["use_config"],
@@ -93,7 +95,6 @@ class BuildCLI:
                         a["remote"],
                         a["subtitles"],
                         a["subtitle_langs"],
-                        a["embed_subs"],
                         a["auto_subs"],
                         color,
                         a["ytdlp_args"],

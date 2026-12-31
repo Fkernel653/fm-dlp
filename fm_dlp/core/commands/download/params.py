@@ -11,14 +11,16 @@ class DownloadParams:
 
     Attributes:
         url: Target URL.
-        codec: Audio format (mp3, aac, flac, m4a, flac, opus, vorbis, wav, alac).
-        container: Video format (mp4, mov, mkv, webm, avi, flv).
+        codec: Audio codec (mp3, aac, flac, m4a, flac, opus, vorbis, wav, alac).
+        container: Video container (mp4, mov, mkv, webm, avi, flv).
+        video_codec: Video codec (e.g. av01, vp9.2, vp9, h265, h264, vp8, h263, theora or other).
         kbps: Audio bitrate in kbps.
         quality: Video quality preset (e.g., '1080p', '720p', 'best').
         jobs: Number of concurrent download workers.
         quiet: Suppress console output if True.
         warnings: Suppress yt-dlp warnings if False.
         metadata: Embed tags and thumbnails if True.
+        list_formats: View available audio/video formats if True (without download).
         keep: Keep intermediate files after download if True.
         save: Persist configuration for future use if True.
         use_config: Load settings from config file if True.
@@ -32,7 +34,6 @@ class DownloadParams:
         color: Enable colored console output if True.
         subtitles: Download subtitles if True.
         subtitle_langs: Comma-separated subtitle language codes (e.g. 'en,ru').
-        embed_subs: Embed subtitles into the video container if True.
         auto_subs: Include auto-generated subtitles if True.
         ytdlp_args: Additional raw yt-dlp CLI-style arguments (optional).
     """
@@ -40,12 +41,14 @@ class DownloadParams:
     url: str
     codec: str
     container: str
+    video_codec: str
     kbps: int
     quality: str
     jobs: int
     quiet: bool
     warnings: bool
     metadata: bool
+    list_formats: bool
     keep: bool
     save: bool
     use_config: bool
@@ -58,7 +61,6 @@ class DownloadParams:
     remote: str | None
     subtitles: bool
     subtitle_langs: str | None
-    embed_subs: bool
     auto_subs: bool
     color: bool
     ytdlp_args: str | None

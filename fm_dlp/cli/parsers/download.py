@@ -15,10 +15,11 @@ def add_download_args(parser) -> None:
         help="Single URL or comma/space-separated list of URLs. Can also be a path "
         "to a text file containing URLs (one per line).",
     )
-    parser.add_arg("-c", "--codec", choices=AUDIO_CODECS, help="Audio codec")
+    parser.add_arg("-ac", "--codec", type=str, choices=AUDIO_CODECS, help="Audio codec")
     parser.add_arg(
-        "-cc", "--container", choices=VIDEO_CONTAINERS, help="Video container"
+        "-cc", "--container", type=str, choices=VIDEO_CONTAINERS, help="Video container"
     )
+    parser.add_arg("-vc", "--video-codec", type=str, help="Video codec")
     parser.add_arg(
         "-K",
         "--kbps",
@@ -29,6 +30,7 @@ def add_download_args(parser) -> None:
     parser.add_arg(
         "-Q",
         "--quality",
+        type=str,
         metavar="QUALITY",
         help="Video quality preset: best, worst, 2160p, 1440p, 1080p, 720p, 480p, 360p, "
         "240p, 144p, or custom height (e.g., 720)",
@@ -64,6 +66,13 @@ def add_download_args(parser) -> None:
         help="Disable embedding metadata (title, artist, album) and thumbnail into audio files",
     )
     parser.add_arg(
+        "-F",
+        "--list-formats",
+        action=True,
+        default=False,
+        help="View available audio/video formats (without download)",
+    )
+    parser.add_arg(
         "-k",
         "--keep",
         action=True,
@@ -87,12 +96,14 @@ def add_download_args(parser) -> None:
     parser.add_arg(
         "-p",
         "--path",
+        type=str,
         metavar="PATH",
         help="Custom download directory path. Uses configured default if not specified",
     )
     parser.add_arg(
         "-fp",
         "--ffmpeg-path",
+        type=str,
         metavar="PATH",
         help="Path to ffmpeg binary or directory containing ffmpeg. Passed to yt-dlp as "
         "ffmpeg_location. If omitted, yt-dlp searches PATH",
@@ -100,6 +111,7 @@ def add_download_args(parser) -> None:
     parser.add_arg(
         "-C",
         "--config-file",
+        type=str,
         metavar="PATH",
         help="Path to a custom JSON config file. Overrides the platform-specific default",
     )
@@ -119,6 +131,7 @@ def add_download_args(parser) -> None:
     )
     parser.add_arg(
         "--cookies",
+        type=str,
         metavar="BROWSER or PATH",
         help="Path to cookies file (e.g., 'cookies.txt') for authenticated downloads, "
         "or browser name ('brave', 'chrome', 'chromium', 'edge', 'opera', 'vivaldi', "
@@ -127,6 +140,7 @@ def add_download_args(parser) -> None:
     parser.add_arg(
         "-r",
         "--remote",
+        type=str,
         choices=("github", "npm"),
         help="Download external JavaScript components for bypassing anti-bot protections. "
         "'github' - download from yt-dlp GitHub repository, 'npm' - download from NPM package registry",
@@ -141,15 +155,9 @@ def add_download_args(parser) -> None:
     parser.add_arg(
         "-Sl",
         "--subtitle-langs",
+        type=str,
         metavar="LANGS",
         help="Comma-separated subtitle language codes, e.g. 'en,ru,ja'",
-    )
-    parser.add_arg(
-        "-eS",
-        "--embed-subs",
-        action=True,
-        default=False,
-        help="Embed subtitles into the video container (requires FFmpeg)",
     )
     parser.add_arg(
         "-aS",
@@ -161,6 +169,7 @@ def add_download_args(parser) -> None:
     parser.add_arg(
         "-y",
         "--ytdlp-args",
+        type=str,
         metavar="dict as a str",
         help="Extra yt-dlp options as a dict object. Merged last; 'postprocessors' are "
         "extended, other keys override",
