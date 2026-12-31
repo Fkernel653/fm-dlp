@@ -23,13 +23,13 @@ class CLI:
     def add_arg(
         self,
         *flags: str,
-        action: bool = False,
-        type: type | None = None,
+        action=False,
+        type=None,
         choices=None,
-        default: Any = None,
-        dest: str | None = None,
-        metavar: str | None = None,
-        help: str = "",
+        default=None,
+        dest=None,
+        metavar=None,
+        help="",
     ):
         long = next((f for f in flags if f.startswith("--")), flags[0])
         name = dest or long.lstrip("-").replace("-", "_")
@@ -46,8 +46,7 @@ class CLI:
         }
         self._args.append(spec)
         self._result.setdefault(name, default)
-        for f in flags:
-            self._dest_map[f] = name
+        self._dest_map.update({f: name for f in flags})
         return spec
 
     def add_subparser(self, name: str, description: str = "") -> "CLI":
@@ -55,15 +54,19 @@ class CLI:
         self._subparsers[name] = sub
         return sub
 
+    def _resolve_flag(self, flag: str) -> str | None:
+        if flag in self._dest_map:
+            return self._dest_map[flag]
+        cands = [f for f in self._dest_map if flag.startswith(f)]
+        return self._dest_map[max(cands, key=len)] if cands else None
+
     def parse(self, argv: list[str] | None = None) -> dict[str, Any]:
         argv = sys.argv[1:] if argv is None else argv
-
         if not argv and self._subparsers:
             self._print_help()
 
         pos = next(
-            (s["dest"] for s in self._args if not s["flags"][0].startswith("-")),
-            None,
+            (s["dest"] for s in self._args if not s["flags"][0].startswith("-")), None
         )
         i, filled = 0, False
 
@@ -71,18 +74,17 @@ class CLI:
             tok = argv[i]
 
             if tok in ("-h", "--help"):
-                rest = argv[i + 1 :]
-                sub_name = next(
+                sub = next(
                     (
                         t
-                        for t in rest
+                        for t in argv[i + 1 :]
                         if not t.startswith("-") and t in self._subparsers
                     ),
                     None,
                 )
-                if sub_name is not None:
+                if sub:
                     self._apply_color_from_argv()
-                    self._subparsers[sub_name]._print_help()
+                    self._subparsers[sub]._print_help()
                 self._print_help()
 
             if tok in ("-V", "--version"):
@@ -91,25 +93,33 @@ class CLI:
             if tok in self._subparsers:
                 sub = self._subparsers[tok]
                 self._result["command"] = tok
-                sub_result = sub.parse(argv[i + 1 :])
-
-                root_nc = self._result["no_color"]
-                sub_nc = sub_result["no_color"]
-                merged = {k: v for k, v in sub_result.items() if k != "no_color"}
-                self._result.update(merged)
+                sr = sub.parse(argv[i + 1 :])
+                root_nc, sub_nc = self._result["no_color"], sr["no_color"]
+                self._result.update({k: v for k, v in sr.items() if k != "no_color"})
                 self._result["no_color"] = bool(root_nc) or bool(sub_nc)
                 return self._result
 
             if tok.startswith("-"):
-                dest = self._dest_map.get(tok)
+                flag, inline = tok.partition("=")[::2] if "=" in tok else (tok, None)
+                dest = self._resolve_flag(flag)
                 if dest is None:
                     raise ValueError(f"Unknown argument: {tok}")
+                if inline is None and flag not in self._dest_map:
+                    cands = [f for f in self._dest_map if flag.startswith(f)]
+                    matched = max(cands, key=len)
+                    rem = flag[len(matched) :]
+                    if rem:
+                        inline, flag = rem, matched
                 spec = next(s for s in self._args if s["dest"] == dest)
                 if spec["takes_value"]:
-                    if i + 1 >= len(argv):
-                        raise ValueError(f"Argument {tok}: expected one argument")
-                    self._result[dest] = self._coerce(argv[i + 1], spec, tok)
-                    i += 2
+                    if inline is not None:
+                        self._result[dest] = self._coerce(inline, spec, flag)
+                        i += 1
+                    else:
+                        if i + 1 >= len(argv):
+                            raise ValueError(f"Argument {flag}: expected one argument")
+                        self._result[dest] = self._coerce(argv[i + 1], spec, flag)
+                        i += 2
                 else:
                     self._result[dest] = spec["action"]
                     i += 1
@@ -119,8 +129,7 @@ class CLI:
                 raise ValueError(f"Unrecognized arguments: {tok}")
             spec = next(s for s in self._args if s["dest"] == pos)
             self._result[pos] = self._coerce(tok, spec, pos)
-            filled = True
-            i += 1
+            filled, i = True, i + 1
 
         if pos and not filled:
             raise ValueError(f"The following arguments are required: {pos}")
@@ -131,7 +140,7 @@ class CLI:
     @staticmethod
     def _coerce(raw: str, spec: dict, name: str) -> Any:
         t, choices = spec["type"], spec["choices"]
-        val: Any = raw
+        val = raw
         if t in (int, float):
             try:
                 val = t(raw)
@@ -141,8 +150,7 @@ class CLI:
                 )
         if choices is not None and val not in choices:
             raise ValueError(
-                f"Argument {name}: invalid choice: {val!r} "
-                f"(choose from {', '.join(map(str, choices))})"
+                f"Argument {name}: invalid choice: {val!r} (choose from {', '.join(map(str, choices))})"
             )
         return val
 
