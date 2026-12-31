@@ -26,7 +26,7 @@ class Extras:
             opts["cookiesfrombrowser"] = (c,)
 
     def add_subtitles(self, opts: dict[str, Any], VIDEO_CONTAINERS: tuple) -> None:
-        """Enable subtitle download/embedding according to applied options."""
+        """Enable subtitle download and embedding according to applied options."""
         if not self.applied["subtitles"]:
             return
         opts["writesubtitles"] = True
@@ -35,15 +35,14 @@ class Extras:
         ]
         opts["writeautomaticsub"] = self.applied["auto_subs"]
 
-        if self.applied["embed_subs"]:
-            codec_is_video = (
-                self.applied["codec"] in VIDEO_CONTAINERS or self.applied["only_video"]
-            )
-            if not codec_is_video:
-                return
+        container_is_video = (
+            self.applied["container"] in VIDEO_CONTAINERS or self.applied["only_video"]
+        )
+        if not container_is_video:
+            return
 
-            opts["embedsubtitles"] = True
-            opts.setdefault("postprocessors", []).append({"key": "FFmpegEmbedSubtitle"})
+        opts["embedsubtitles"] = True
+        opts.setdefault("postprocessors", []).append({"key": "FFmpegEmbedSubtitle"})
 
     def merge_user_args(self, opts: dict[str, Any]) -> None:
         """Merge user-supplied yt-dlp args into opts, extending postprocessors."""
